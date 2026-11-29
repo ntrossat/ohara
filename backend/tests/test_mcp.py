@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, urlparse
 import httpx
 import respx
 
-from ohara import docs, mcp_server, oauth, sessions
+from ohara import db, docs, mcp_server, oauth, sessions
 from tests.conftest import REPO
 
 REPO_URL = f"https://api.github.com/repos/{REPO}"
@@ -561,8 +561,6 @@ def add_synced_page(data_dir):
     folder.mkdir(parents=True)
     (folder / "billing.md").write_text('---\nsource: "acme/api:docs/billing.md"\nowner: ada\n---\n\n# Billing')
     docs.index(data_dir / "docs")
-    from ohara import db
-
     db.put("app", "acme/api", {"name": "api", "branch": "main", "paths": ["docs"], "skipped": None})
 
 

@@ -4,6 +4,8 @@
 **/__pycache__
 **/.pytest_cache
 backend/ohara/static
+backend/.data
+.sandbox
 .git
 .env
 .env.*

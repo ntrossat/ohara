@@ -23,9 +23,7 @@ venv/
 # Node
 node_modules/
 dist/
-build/
 *.log
-npm-debug.log*
 
 # Claude
 .claude/settings.local.json

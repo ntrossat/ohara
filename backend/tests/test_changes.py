@@ -109,6 +109,14 @@ def test_a_change_shows_each_page_before_and_after(client, configure, installati
     ]
 
 
+@respx.mock
+def test_a_page_with_windows_line_endings_hides_its_front_matter(client, configure, installation):
+    configure(private=False)
+    files = [{"filename": "guide.md", "status": "added"}]
+    mock_pull(files, {("guide.md", "head1"): "---\r\nowner: ada\r\n---\r\n\r\n# Guide\r\n"})
+    assert client.get("/api/changes/7").json()["files"][0]["after"] == "\n# Guide\n"
+
+
 def code_pull(private):
     return {"number": 482, "html_url": "https://github.com/acme/api/pull/482", "base": {"repo": {"private": private}}}
 

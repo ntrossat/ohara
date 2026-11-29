@@ -56,7 +56,7 @@ The order applies among the pages and folders of the same folder. Decimals work,
 | Pattern | Hides |
 |---|---|
 | `resources` or `resources/` | Every file or folder named `resources`, at any depth |
-| `drafts/*.md` | Pages in the root `drafts/` folder. A pattern with `/` matches from the root |
+| `drafts/*.md` | Pages in the root `drafts/` folder and its subfolders. A pattern with `/` matches from the root |
 | `*-old.md` | Every page whose name ends in `-old.md` |
 
 Patterns use shell wildcards: `*` matches any characters, including `/`, and `?` one character. A leading or trailing `/` is ignored, and there is no `!` to bring a file back.

@@ -178,7 +178,7 @@ async def tarball(token: str, full_name: str, ref: str) -> bytes:
 
 async def changed_files(token: str, full_name: str, before: str, after: str) -> list[str]:
     """Files changed between two commits, including the old name of renamed files."""
-    r = await client().get(f"{API}/repos/{full_name}/compare/{before}...{after}", params={"per_page": 300}, headers=auth(token))
+    r = await client().get(f"{API}/repos/{full_name}/compare/{before}...{after}", headers=auth(token))
     r.raise_for_status()
     files = set()
     for changed in r.json().get("files", []):
@@ -326,9 +326,9 @@ async def merge_methods(token: str, full_name: str) -> list[str] | None:
     r = await client().get(f"{API}/repos/{full_name}", headers=auth(token))
     if r.status_code == 401:
         raise Unauthorized()
-    if not r.is_success or not r.json().get("permissions", {}).get("push"):
+    repo = r.json() if r.is_success else {}
+    if not repo.get("permissions", {}).get("push"):
         return None
-    repo = r.json()
     return [method for method, allowed in MERGE_METHODS.items() if repo.get(allowed, True)]
 
 

@@ -1,4 +1,5 @@
-"""Ohara web server: setup, sign-in, docs API, GitHub webhooks, and the React app."""
+"""Ohara web server: setup, sign-in, the docs API, the changes to review, GitHub webhooks, the MCP server's mount,
+and the React app."""
 
 import asyncio
 import functools
@@ -127,7 +128,7 @@ async def safe_remove_app(full_name: str) -> None:
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     if store.configured():
         await asyncio.to_thread(docs.index, config.docs_dir())  # search works even if GitHub is unreachable
-        asyncio.create_task(startup())
+        starting = asyncio.create_task(startup())  # kept, as asyncio drops a task nothing refers to
     refreshing = asyncio.create_task(refresh_loop())
     async with mcp_server.run():
         log.info("Ohara is running at %s", config.base_url())

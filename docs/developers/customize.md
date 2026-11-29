@@ -17,11 +17,12 @@ The website's design lives in `frontend/src/styles.css`. Its first block defines
 | `--line`, `--line-soft`, `--line-strong` | Borders, the top bar's edge, and the borders of inputs and secondary buttons |
 | `--ink`, `--text`, `--muted`, `--faint` | Titles, body text, secondary text, and borders on hover |
 | `--clay`, `--clay-hover`, `--clay-soft`, `--link`, `--on-clay` | The accent color, for buttons and the current page, its soft shade for selected text, the link color, and text on the accent |
+| `--clay-tint`, `--clay-line`, `--clay-ink` | The background and border of the blocks a change adds, and text on the soft shade |
 | `--error` | Error messages |
 | `--sans`, `--mono` | Interface and code typefaces |
 | `--size-*`, `--space-*` | Type sizes and the 4px spacing scale |
 | `--radius-*`, `--border`, `--shadow-card` | Shapes |
-| `--topbar-height`, `--menu-width`, `--content-width`, `--page-max` | Layout |
+| `--topbar-height`, `--menu-width`, `--page-max` | Layout |
 | `--ease`, `--duration` | Motion |
 
 Change the tokens to rebrand the whole site. The logo is drawn in `Mark.tsx`. Fonts are bundled with `@fontsource` packages, so the site makes no request to a font service.
@@ -74,7 +75,10 @@ Access is enforced before any tool runs: for a private docs repository, only cal
 | MCP token, refresh token, and sign-in lifetimes | `ACCESS_TTL`, `REFRESH_TTL`, `PENDING_TTL` in `oauth.py` |
 | Registered MCP clients kept | `MAX_CLIENTS` in `oauth.py` |
 | `.ohara.yml` format and layout | `appconfig.py` |
-| Search results | `SEARCH_LIMIT` in `mcp_server.py` |
+| Search results | `SEARCH_LIMIT` in `mcp_server.py` for agents, and in `main.py` for the website |
+| Pages of a change shown with their text | `MAX_PAGES` in `changes.py` |
+| How long the list of changes is kept | `LIST_TTL` in `changes.py` |
+| Length kept of an agent's name | `AGENT_LENGTH` in `changes.py` |
 | Access check interval | `CHECK_INTERVAL` in `sessions.py` |
 | Visibility check interval, for missed webhooks | `REFRESH_INTERVAL` in `main.py` |
 

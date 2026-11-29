@@ -1,4 +1,4 @@
-"""Which docs of a code repository Ohara syncs into the docs repository, from its `.ohara.yml`:
+"""Which docs of a code repository Ohara syncs into its docs snapshot, from its `.ohara.yml`:
 
     docs:                     # folders and files to sync, from the repository root
       - docs                  # a folder's contents go to the root of repositories/<repo>/

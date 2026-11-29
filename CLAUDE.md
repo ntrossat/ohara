@@ -9,7 +9,7 @@ Ohara (one source of truth for a company's documentation) has a first version of
 ## Commands
 
 - Backend tests: `cd backend && uv run pytest`
-- Backend dev server: `cd backend && OHARA_DATA_DIR=.data uv run uvicorn ohara.main:app --reload`
+- Backend dev server: `cd backend && OHARA_DATA_DIR=.data OHARA_URL=http://localhost:5173 uv run uvicorn ohara.main:app --reload`
 - Frontend dev server: `cd frontend && npm run dev` (proxies `/api` to port 8000)
 - Frontend build and type check: `cd frontend && npm run build`
 - Full app: `make dev` (`docker compose -f compose.dev.yml up --build --watch`, rebuilds on code changes, reads `OHARA_URL` from `.env`)
@@ -18,7 +18,7 @@ Ohara (one source of truth for a company's documentation) has a first version of
 
 ## Layout
 
-- `backend/ohara/`: FastAPI app. `main.py` holds routes, `github.py` the GitHub App calls, `docs.py` the docs snapshot and navigation, `sessions.py` sign-in and access checks, `store.py` the instance settings, `db.py` the SQLite database in the data volume (all state: settings, sessions, OAuth grants, the full-text search index), `mcp_server.py` the MCP server at `/mcp`, `oauth.py` the OAuth sign-in for MCP clients, `freshness.py` page owners, verified dates, and code-change flags, `changes.py` the docs repository's open pull requests for review on the website, the signature that names who proposed a change and with which agent, and the code pull request a change comes with, `appdocs.py` the sync of code repositories' docs into `repositories/<repo>/` of the docs snapshot, `appconfig.py` their `.ohara.yml`, which a repository needs to be synced, `config.py` the environment configuration (`OHARA_URL`, its base path, the data directory, the optional setup token, the optional limit of code repositories). MCP tools: `list_pages`, `read_page`, `search`, `stale_pages`, `check_repository`, `propose_change`, `import_docs` (the `ingest` steps, for chat apps). MCP prompts (`/ohara:<name>` in Claude Code): `init` sets up a project (checks the GitHub App is installed on its repository and opens the installation settings if not, `.mcp.json`, `.claude/rules/ohara.md` with the guidelines, docs, and workflow, and read permissions for the Ohara tools); `update` proposes doc updates from the project's latest code changes; `review` reviews the project against the guidelines and docs; `ingest` imports existing docs from other tools as pull requests.
+- `backend/ohara/`: FastAPI app. `main.py` holds routes, `github.py` the GitHub App calls, `docs.py` the docs snapshot and navigation, `sessions.py` sign-in and access checks, `store.py` the instance settings, `db.py` the SQLite database in the data volume (all state: settings, sessions, OAuth grants, stale flags, code repository syncs, the full-text search index), `mcp_server.py` the MCP server at `/mcp`, `oauth.py` the OAuth sign-in for MCP clients, `freshness.py` page owners, verified dates, and code-change flags, `changes.py` the docs repository's open pull requests for review on the website, the signature that names who proposed a change and with which agent, and the code pull request a change comes with, `appdocs.py` the sync of code repositories' docs into `repositories/<repo>/` of the docs snapshot, `appconfig.py` their `.ohara.yml`, which a repository needs to be synced, `config.py` the environment configuration (`OHARA_URL`, its base path, the data directory, the React app directory, the optional setup token, the optional limit of code repositories). MCP tools: `list_pages`, `read_page`, `search`, `stale_pages`, `check_repository`, `propose_change`, `import_docs` (the `ingest` steps, for chat apps). MCP prompts (`/ohara:<name>` in Claude Code): `init` sets up a project (checks the GitHub App is installed on its repository and opens the installation settings if not, `.mcp.json`, `.claude/rules/ohara.md` with the guidelines, docs, and workflow, and read permissions for the Ohara tools); `update` proposes doc updates from the project's latest code changes; `review` reviews the project against the guidelines and docs; `ingest` imports existing docs from other tools as pull requests.
 - `frontend/src/`: React app. `Setup.tsx` is the setup page, `Gate.tsx` the sign-in screen, `Consent.tsx` the page where a user approves an MCP client, `Docs.tsx` the docs reader and its menu search by title and text (`GET /api/search`), `Markdown.tsx` the Markdown renderer, `Changes.tsx` and `Change.tsx` the review of open pull requests (`diff.ts` compares a page's two versions), `styles.css` the design tokens and styles. The UI follows the brand guidelines, style guide, and UI kit in the `design/` folder of the project's docs repository.
 - The Docker image builds the frontend and serves it from FastAPI. All state lives in the `/data` volume: the docs snapshot and `ohara.db`. Nothing is kept in process memory, apart from caches.
 
@@ -31,7 +31,7 @@ Ohara is an open-source enterprise documentation manager. AI keeps documentation
 - **Roadmap:** `docs/roadmap.md` lists the planned features.
 - **Access control:** the website uses GitHub SSO and mirrors the docs repository's access rights. A public repository means a public website. A private repository requires sign-in, and only users with access to the repository can read the website.
 - **Ingestion:** a Claude agent imports existing docs through MCP (Confluence, Jira, Google Drive, or Markdown). It submits them as PRs, with a review for security and prompt injection.
-- **Planned commands:**
+- **Commands:**
   - `/ohara:init` configures the active project (built).
   - `/ohara:update` updates the docs from the active project's code changes (built).
   - `/ohara:ingest` pulls existing docs into Ohara (built).
@@ -63,4 +63,4 @@ Ohara is an open-source project. Never commit anything specific to one company, 
 
 - Never work on `main`. Create a branch before the first change, and merge it into `main` through a pull request.
 - Use Conventional Commits (`docs:`, `chore:`, …).
-- Keep `README.md` focused on principles and features. Implementation details, architecture diagrams, and tech stack tables were removed from it on purpose.
+- Keep `README.md` focused on principles and features. Implementation details and tech stack tables were removed from it on purpose.
