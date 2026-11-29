@@ -93,6 +93,15 @@ def test_install_selects_the_repository_and_syncs(client, app_credentials, data_
 
 
 @respx.mock
+def test_install_of_another_app_is_refused(client, app_credentials):
+    store.save({"app": app_credentials})
+    respx.get("https://api.github.com/app/installations/7").mock(return_value=httpx.Response(404))
+    response = client.get("/api/setup/installed", params={"installation_id": 7})
+    assert response.status_code == 400
+    assert "installation_id" not in store.load()
+
+
+@respx.mock
 def test_install_on_several_repositories_asks_for_the_docs_repository(client, app_credentials, data_dir):
     store.save({"app": app_credentials})
     docs = {"full_name": REPO, "name": "handbook", "private": True, "default_branch": "trunk"}
