@@ -11,7 +11,8 @@ export type Status =
 
 export type NavNode = { title: string; path: string | null; folder?: string; children: NavNode[] };
 type Source = { repo: string; path: string; edit_url: string };
-export type Page = { title: string; file: string; markdown: string; source: Source | null };
+/** `stale` says why the page may be out of date: empty when it is fresh. */
+export type Page = { title: string; file: string; markdown: string; source: Source | null; stale: string[] };
 /** A page whose title or text matches a search, with the words around the match. */
 export type SearchResult = { path: string; title: string; snippet: string };
 
@@ -26,6 +27,8 @@ export type ChangeSummary = {
   draft: boolean;
   updated_at: string;
   html_url: string;
+  /** The files the change touches, so a page can say that a change to it is waiting. */
+  filenames: string[];
 };
 /** A page comes with its text before and after, apart from the side it doesn't have. Other files have neither. */
 export type ChangedFile = { file: string; status: "added" | "changed" | "removed"; before: string | null; after: string | null };

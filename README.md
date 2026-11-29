@@ -18,7 +18,7 @@ and served to your team and to your agents.
 
 <img src="docs/banner.png" alt="A doc page updated after its code changed: the outdated sentence is struck, the fix is highlighted, and one button approves it" width="830">
 
-When the code changes, an agent proposes the doc update, and a human approves it. [Watch the full video (1 min)](https://github.com/ntrossat/ohara/releases/download/v0.1.0/ohara-demo.mp4)
+When the source changes, an agent proposes the doc update, and a human approves it. [Watch the full video (1 min)](https://github.com/ntrossat/ohara/releases/download/v0.1.0/ohara-demo.mp4)
 
 </div>
 

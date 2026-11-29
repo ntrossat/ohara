@@ -52,6 +52,10 @@ def mock_pull(files, texts, code=(), **fields):
 def test_readers_list_open_changes_with_who_proposed_them(client, configure, installation):
     configure(private=False)
     route = respx.get(f"{REPO_URL}/pulls").mock(return_value=httpx.Response(200, json=[PULL]))
+    renamed = {"filename": "guides/pay.md", "status": "renamed", "previous_filename": "pay.md"}
+    respx.get(f"{REPO_URL}/pulls/7/files").mock(
+        return_value=httpx.Response(200, json=[{"filename": "billing.md", "status": "modified"}, renamed])
+    )
     listed = client.get("/api/changes").json()
     assert listed == [
         {
@@ -63,6 +67,7 @@ def test_readers_list_open_changes_with_who_proposed_them(client, configure, ins
             "draft": False,
             "updated_at": "2026-11-20T10:00:00Z",
             "html_url": f"https://github.com/{REPO}/pull/7",
+            "filenames": ["billing.md", "guides/pay.md", "pay.md"],  # a page says a change to it is waiting
         }
     ]
     client.get("/api/changes")

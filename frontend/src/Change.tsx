@@ -4,6 +4,7 @@ import { get, HttpError, post, signInUrl, type ChangeDetail, type ChangedFile, t
 import { CHANGES, day } from "./Changes";
 import { diffMarkdown, type Segment } from "./diff";
 import { GitHubIcon } from "./Gate";
+import { resolveLink } from "./links";
 import Markdown from "./Markdown";
 
 type Props = { number: number; status: Extract<Status, { configured: true }>; onApproved: () => void };
@@ -92,10 +93,16 @@ export default function Change({ number, status, onApproved }: Props) {
           {change.files.map((file) => (
             <section key={file.file} className="change-card">
               <header className="change-bar">
-                <span>
-                  {file.file.split("/").slice(0, -1).map((folder) => `${folder} / `)}
-                  <span className="change-file">{file.file.split("/").pop()}</span>
-                </span>
+                {/* A page the docs already have links to it, as it reads today. */}
+                {file.before !== null ? (
+                  <Link to={resolveLink("", `/${file.file}`).href}>
+                    <Path file={file.file} />
+                  </Link>
+                ) : (
+                  <span>
+                    <Path file={file.file} />
+                  </span>
+                )}
                 <span className="badge">{LABELS[file.status]}</span>
               </header>
               <div className="change-body">
@@ -155,6 +162,16 @@ export default function Change({ number, status, onApproved }: Props) {
       )}
       {!change && error && <p className="error">{error}</p>}
     </article>
+  );
+}
+
+/** A file's path, its name standing out from its folders. */
+function Path({ file }: { file: string }) {
+  return (
+    <>
+      {file.split("/").slice(0, -1).map((folder) => `${folder} / `)}
+      <span className="change-file">{file.split("/").pop()}</span>
+    </>
   );
 }
 
