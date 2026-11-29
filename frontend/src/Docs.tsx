@@ -5,6 +5,7 @@ import Change from "./Change";
 import Changes, { CHANGES } from "./Changes";
 import { Unreachable } from "./Gate";
 import Mark from "./Mark";
+import { safeDecode } from "./links";
 import Markdown from "./Markdown";
 import { readingOrder, trail } from "./nav";
 
@@ -13,7 +14,7 @@ type Loaded = { path: string; page: Page | null };
 
 export default function Docs({ status }: Props) {
   const location = useLocation();
-  const path = decodeURI(location.pathname).replace(/^\/+|\/+$/g, "");
+  const path = safeDecode(location.pathname).replace(/^\/+|\/+$/g, "");
   const [nav, setNav] = useState<NavNode[]>([]);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -52,13 +53,19 @@ export default function Docs({ status }: Props) {
     setMenuOpen(false);
     setQuery("");
     if (review) return;
+    // A page that answers after the reader moved on is dropped.
+    let current = true;
     get<Page>(`/api/page?path=${encodeURIComponent(path)}`).then(
-      (page) => setLoaded({ path, page }),
+      (page) => current && setLoaded({ path, page }),
       (error) => {
+        if (!current) return;
         if (error instanceof HttpError && error.status === 404) setLoaded({ path, page: null });
         else setUnreachable(true);
       },
     );
+    return () => {
+      current = false;
+    };
   }, [path]);
 
   // The menu filters by title at once. The pages matching by their text follow, once typing pauses.
@@ -81,7 +88,7 @@ export default function Docs({ status }: Props) {
   useEffect(() => {
     if (!loaded) return;
     document.title = loaded.page ? `${loaded.page.title} – ${status.repo}` : status.repo;
-    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const target = location.hash && document.getElementById(safeDecode(location.hash.slice(1), decodeURIComponent));
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [loaded]);
@@ -316,7 +323,7 @@ const Chevron = () => (
 type TreeProps = { nodes: NavNode[]; expanded: Set<string> | null; onToggle: (folder: string, open?: boolean) => void; nested?: boolean };
 
 function Tree({ nodes, expanded, onToggle, nested }: TreeProps) {
-  const here = decodeURI(useLocation().pathname).replace(/^\/+|\/+$/g, "");
+  const here = safeDecode(useLocation().pathname).replace(/^\/+|\/+$/g, "");
   // While searching (expanded is null), every folder is open.
   const isOpen = (folder: string) => !expanded || expanded.has(folder);
   return (
