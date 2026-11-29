@@ -122,7 +122,7 @@ To check access, Ohara reads the docs repository with the user's own token. A us
 | The branch of the `pull_request` argument | A revision of an open pull request, when no project and branch are given. A closed pull request, or one from a fork, gets a new branch instead |
 | `ohara/<slug>-<random>` | Every other proposal. The slug is the title in lowercase, other characters as `-`, cut to 40 characters |
 
-In `<project>/<branch>`, characters other than letters, digits, `_` and `-` become `-`. When a branch has an open pull request, the commits go to it with a comment that holds the title and description. A branch left from a closed pull request is reset to the default branch first, so it holds only the new change.
+In `<project>/<branch>`, characters other than letters, digits, `.`, `_` and `-` become `-`, and dots are dropped where git refuses them: doubled, or at either end of a name. When a branch has an open pull request, the commits go to it with a comment that holds the title and description. A branch left from a closed pull request is reset to the default branch first, so it holds only the new change.
 
 ## Review on the website
 

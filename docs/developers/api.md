@@ -59,7 +59,7 @@ Streamable HTTP, stateless, at `/mcp`. Callers send `Authorization: Bearer` with
 |---|---|---|
 | `list_pages` | None | Each page's `path`, `title` with its folders, and `source` for synced pages |
 | `search` | `query` | Up to 20 pages containing every word: `path`, `title`, `snippet`, `stale` reasons, and `source` |
-| `read_page` | `path` (empty for the home page) | Title, Markdown, owner, verified date, covers, stale reasons, `source` |
+| `read_page` | `path` (empty for the home page) | Title, Markdown, owner, verified date, covers, stale reasons, `order`, `source` |
 | `stale_pages` | None | Stale pages: `path`, `title`, `owner`, `verified`, `covers`, and the `stale` reasons |
 | `check_repository` | `repository` (`owner/name`) | `connected`, `reason`, `settings_url`, synced `docs` paths, `synced_folder` |
 | `propose_change` | `title`, `description`, `pages` (`path`, `markdown`), and optionally `project` and `branch`, or `pull_request` (a URL or number) | The pull request URL |

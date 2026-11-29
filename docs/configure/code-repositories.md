@@ -41,7 +41,7 @@ A coding assistant proposes doc updates from a code branch, such as `feature/bil
 - The assistant puts the docs pull request link in the code pull request's description, so reviewers see the code and its docs together.
 - A human reviews and merges the docs pull request. Ohara never merges or closes it.
 - A branch left from a closed pull request starts again from the default branch on the next proposal.
-- Characters other than letters, digits, `_`, and `-` become `-` in the branch name, so `release/v1.2` gives `api/release/v1-2`.
+- Characters other than letters, digits, `.`, `_`, and `-` become `-` in the branch name, so `fix/a b` gives `api/fix/a-b`. Dots stay, so `release/v1.2` gives `api/release/v1.2`, except doubled or at either end of a name.
 
 ## Sync docs from a code repository
 

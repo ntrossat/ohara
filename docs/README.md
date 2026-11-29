@@ -34,7 +34,7 @@ covers: [acme/api:src/billing/*]
 
 ## The GitHub App
 
-Each instance creates its own GitHub App during setup, and you install it on the docs repository and on the code repositories Ohara should follow. The app signs people in, downloads the docs repository, receives push and installation events through a webhook, and opens the pull requests that agents propose.
+Each instance creates its own GitHub App during setup, and you install it on the docs repository and on the code repositories Ohara should follow. The app signs people in, downloads the docs repository, receives push, repository, and installation events through a webhook, and opens the pull requests that agents propose.
 
 ## Access
 
