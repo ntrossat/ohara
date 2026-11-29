@@ -30,8 +30,6 @@ def test_manifest_points_github_back_to_this_instance(client):
 
 
 def test_local_app_names_differ():
-    from ohara import github
-
     name = github.app_name("http://localhost:8000")
     assert re.fullmatch(r"Ohara // localhost#[0-9a-f]{6}", name)
     assert name != github.app_name("http://localhost:8000")
@@ -191,8 +189,6 @@ def test_status_guides_setup(client, app_credentials):
 
 
 def test_local_instances_get_no_webhook():
-    from ohara import github
-
     assert "hook_attributes" not in github.manifest("http://localhost:8000")
     assert "default_events" not in github.manifest("http://127.0.0.1:8000")
     assert "hook_attributes" not in github.manifest("http://192.168.1.20:8000")

@@ -1,5 +1,6 @@
-"""All state in one SQLite file in the data volume: settings, sign-in sessions, OAuth grants,
-cached access checks, and the search index.
+"""All state in one SQLite file in the data volume: settings, pending setups, sign-in sessions, OAuth grants and
+consents, cached access checks, stale flags from code changes, the last sync of each code repository, and the
+search index.
 
 State is a set of JSON records keyed by kind and key. A record with `expires_at` disappears
 once that time has passed.
