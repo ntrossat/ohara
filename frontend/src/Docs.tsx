@@ -159,7 +159,7 @@ export default function Docs({ status }: Props) {
             )}
           </NavLink>
         )}
-        <Tree nodes={shown} expanded={query ? null : expanded} onToggle={toggle} />
+        <Tree nodes={shown} here={path} expanded={query ? null : expanded} onToggle={toggle} />
         {found.length > 0 && (
           <>
             <p className="nav-found">In the text</p>
@@ -320,10 +320,9 @@ const Chevron = () => (
   </svg>
 );
 
-type TreeProps = { nodes: NavNode[]; expanded: Set<string> | null; onToggle: (folder: string, open?: boolean) => void; nested?: boolean };
+type TreeProps = { nodes: NavNode[]; here: string; expanded: Set<string> | null; onToggle: (folder: string, open?: boolean) => void; nested?: boolean };
 
-function Tree({ nodes, expanded, onToggle, nested }: TreeProps) {
-  const here = safeDecode(useLocation().pathname).replace(/^\/+|\/+$/g, "");
+function Tree({ nodes, here, expanded, onToggle, nested }: TreeProps) {
   // While searching (expanded is null), every folder is open.
   const isOpen = (folder: string) => !expanded || expanded.has(folder);
   return (
@@ -363,7 +362,7 @@ function Tree({ nodes, expanded, onToggle, nested }: TreeProps) {
               </button>
             )}
             {node.children.length > 0 && isOpen(node.folder) && (
-              <Tree nodes={node.children} expanded={expanded} onToggle={onToggle} nested />
+              <Tree nodes={node.children} here={here} expanded={expanded} onToggle={onToggle} nested />
             )}
           </li>
         ) : (

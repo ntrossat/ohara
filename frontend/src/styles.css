@@ -67,7 +67,6 @@
   /* Layout */
   --topbar-height: 72px;
   --menu-width: 280px;
-  --content-width: 720px;
   --page-max: 1440px;
 
   /* Motion */
@@ -494,7 +493,7 @@ pre {
   gap: var(--space-6);
   padding: 0 max(var(--inset), calc((100% - var(--page-max)) / 2 + var(--inset)));
   border-bottom: 1px solid var(--line-soft);
-  background: rgb(255 255 255 / 0.9);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: saturate(1.8) blur(12px);
 }
 

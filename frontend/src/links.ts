@@ -27,7 +27,7 @@ function resolve(file: string, target: string): string {
   return normalize([...base, ...target.split("/")]).join("/");
 }
 
-export type Resolved = { kind: "external" | "page" | "local"; href: string };
+type Resolved = { kind: "external" | "page" | "local"; href: string };
 
 export function resolveLink(file: string, href: string): Resolved {
   if (EXTERNAL.test(href)) return { kind: "external", href };

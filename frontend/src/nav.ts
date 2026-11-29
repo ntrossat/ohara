@@ -1,6 +1,6 @@
 import type { NavNode } from "./api";
 
-export type PageRef = { title: string; path: string };
+type PageRef = { title: string; path: string };
 
 /** Every node in tree order: each folder followed by its children. */
 function flatten(nodes: NavNode[]): NavNode[] {
