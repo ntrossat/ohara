@@ -460,8 +460,11 @@ def repository(full_name):
     return {"full_name": full_name, "name": full_name.split("/")[-1], "private": True, "default_branch": "main"}
 
 
-def mock_installation(repos):
+def mock_installation(repos, unreadable=()):
+    """The app's installation on these repositories. The caller can read them all, but the `unreadable` ones."""
     respx.get(REPO_URL).mock(return_value=httpx.Response(200, json={}))
+    for name in repos:
+        respx.get(url__regex=rf"(?i){API}/repos/{name}").mock(return_value=httpx.Response(404 if name in unreadable else 200, json={}))
     respx.get(f"{API}/app/installations/42").mock(return_value=httpx.Response(200, json=INSTALLATION))
     respx.post(f"{API}/app/installations/42/access_tokens").mock(return_value=httpx.Response(201, json={"token": "ghs_app"}))
     respx.get(f"{API}/installation/repositories").mock(
@@ -502,6 +505,30 @@ def test_check_repository_explains_other_accounts(mcp, configure):
     mock_installation([REPO])
     answer = result(call(mcp, "check_repository", token="ghp_1", repository="globex/api"))["structuredContent"]
     assert answer["connected"] is False and not answer["settings_url"] and "acme" in answer["reason"]
+
+
+@respx.mock
+def test_check_repository_hides_repositories_the_caller_cannot_read(mcp, configure, data_dir):
+    configure(private=False)
+    add_synced_page(data_dir)
+    mock_installation([REPO, "acme/api"], unreadable=["acme/api"])
+    answer = result(call(mcp, "check_repository", token="ghp_1", repository="acme/api"))["structuredContent"]
+    assert answer == {
+        "connected": False,
+        "reason": "The Ohara GitHub App is not installed on acme/api.",
+        "settings_url": INSTALLATION["html_url"],
+        "docs": [],
+        "synced_folder": "",
+    }
+
+
+@respx.mock
+def test_check_repository_hides_the_limit_from_callers_who_cannot_read(mcp, configure, monkeypatch):
+    monkeypatch.setenv("OHARA_MAX_CODE_REPOSITORIES", "1")
+    configure(private=False)
+    mock_installation([REPO, "acme/api", "acme/web"], unreadable=["acme/web"])
+    answer = result(call(mcp, "check_repository", token="ghp_1", repository="acme/web"))["structuredContent"]
+    assert answer["reason"] == "The Ohara GitHub App is not installed on acme/web."
 
 
 def test_check_repository_requires_a_signed_in_caller(mcp, configure):
@@ -590,3 +617,11 @@ def test_check_repository_reports_no_docs_before_the_first_sync(mcp, configure):
 def test_code_branch_uses_the_repository_name():
     assert mcp_server.code_branch("acme/api", "feature/billing") == mcp_server.code_branch("api", "feature/billing") == "api/feature/billing"
     assert mcp_server.code_branch("", "main") is None
+
+
+def test_code_branch_keeps_the_dots_of_a_branch_name():
+    assert mcp_server.code_branch("api", "release/v1.2") == "api/release/v1.2"
+    assert mcp_server.code_branch("acme/my.repo", "main") == "my.repo/main"
+    assert mcp_server.code_branch("api", "fix/a b") == "api/fix/a-b"
+    assert mcp_server.code_branch("api", "a..b/.hidden.") == "api/a.b/hidden"
+    assert mcp_server.code_branch("api", "../..") is None
