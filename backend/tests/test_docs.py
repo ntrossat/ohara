@@ -139,3 +139,12 @@ def test_readers_search_the_text_as_they_type(client, configure, data_dir):
 def test_private_search_requires_sign_in(client, configure):
     configure(private=True)
     assert client.get("/api/search", params={"q": "guide"}).status_code == 401
+
+
+def test_a_swap_interrupted_before_cleanup_leaves_nothing_in_the_menu(tmp_path, monkeypatch):
+    write(tmp_path, "api/guide.md", "# Old")
+    write(tmp_path, ".api.new/guide.md", "# New")
+    monkeypatch.setattr(docs.shutil, "rmtree", lambda *args, **kwargs: None)  # the old folder is never removed
+    docs.swap(tmp_path / ".api.new", tmp_path / "api")
+    assert [node["title"] for node in docs.build_nav(tmp_path)] == ["Api"]
+    assert [page for page, _, _ in docs.pages(tmp_path)] == ["api/guide"]
