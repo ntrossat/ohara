@@ -78,7 +78,7 @@ async def read(token: str, full_name: str, number: int, private: bool) -> dict |
 
     async def text(path: str, ref: str) -> str | None:
         found = await github.get_file(token, full_name, path, ref)
-        return None if found is None else docs.parse(found)[1]
+        return None if found is None else docs.parse(found.replace("\r\n", "\n"))[1]
 
     async def page(file: dict) -> dict:
         status = status_of(file["status"])
