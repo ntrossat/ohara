@@ -140,6 +140,7 @@ async def check_repository(repository: str, ctx: Context) -> Connection:
     When it is but past this Ohara's limit of code repositories, says so.
     When it is, returns the paths whose docs are synced (from the repository's .ohara.yml, none without it) and
     their folder in Ohara, or why they are not synced.
+    A repository the caller cannot read on GitHub is answered like one the app is not installed on.
     """
     caller: Caller | None = ctx.request_context.request.state.caller
     if not caller:
@@ -155,10 +156,15 @@ async def check_repository(repository: str, ctx: Context) -> Connection:
     installed = await github.installation_repos(token)
     repos = {repo["full_name"].lower() for repo in installed}
     code = {repo["full_name"].lower() for repo in appdocs.connected(installed, settings["repo"]["full_name"])}
-    if repository.lower() in repos - code and repository.lower() != settings["repo"]["full_name"].lower():
+    try:
+        # The app sees repositories the caller may not: what it knows of one is only for those who can read it.
+        readable = repository.lower() in repos and await github.user_can_read(caller.github_token, repository)
+    except github.Unauthorized:
+        raise ToolError("Sign in again: the GitHub token is no longer valid")
+    if readable and repository.lower() not in code and repository.lower() != settings["repo"]["full_name"].lower():
         reason = f"This Ohara's limit of code repositories is {config.max_code_repositories()}, and {repository} is past it."
         return Connection(connected=False, reason=reason)
-    if repository.lower() in repos:
+    if readable:
         record = appdocs.state(repository) or {}
         folder = appdocs.folder(record["name"]) if record.get("name") and not record.get("skipped") else ""
         paths = record.get("paths", [])
@@ -246,9 +252,10 @@ async def propose_change(
 
 def code_branch(project: str, branch: str) -> str | None:
     """The docs branch of a code branch, "project/branch", or None when either is missing. The project is the
-    repository name, also when given as "owner/repository"."""
+    repository name, also when given as "owner/repository". Names keep their dots, as the website finds the code
+    pull request by them, except where git refuses dots: doubled, or at either end of a part."""
     project = project.strip().rstrip("/").rsplit("/", 1)[-1]
-    parts = [re.sub(r"[^A-Za-z0-9_-]+", "-", part).strip("-") for part in f"{project}/{branch}".split("/")]
+    parts = [re.sub(r"\.{2,}", ".", re.sub(r"[^A-Za-z0-9._-]+", "-", part)).strip("-.") for part in f"{project}/{branch}".split("/")]
     return "/".join(parts) if project.strip() and branch.strip() and all(parts) else None
 
 

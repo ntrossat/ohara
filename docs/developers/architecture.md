@@ -25,7 +25,7 @@ Ohara is one FastAPI process that serves the React website, a JSON API, and an M
 | `sessions.py` | Sign-in sessions and the 5-minute access check |
 | `store.py` | Instance settings: app credentials and the docs repository |
 | `db.py` | The SQLite database: JSON records by kind and key, with expiry, and the search table and its queries. No other module runs SQL |
-| `config.py` | All environment configuration: `OHARA_URL`, its path, the data directory, and the React app directory |
+| `config.py` | All environment configuration: `OHARA_URL`, its path, the data directory, the React app directory, the optional setup token (`OHARA_SETUP_TOKEN`), and the optional limit of code repositories (`OHARA_MAX_CODE_REPOSITORIES`) |
 
 ## Frontend
 
@@ -66,7 +66,7 @@ Nothing is kept in process memory apart from caches. `ohara.db` holds JSON recor
 | `drift` | Stale flags from code changes, per page file | 1 year |
 | `app` | The last sync of each code repository | Never |
 
-The `pages` table is an SQLite FTS5 index of the snapshot, rebuilt on each update. It uses the Porter stemmer and weighs titles ten times more than the text. Pages hidden by `.oharaignore` are not indexed. The website's menu filter matches titles only: full-text search is for MCP clients.
+The `pages` table is an SQLite FTS5 index of the snapshot, rebuilt on each update. It uses the Porter stemmer and weighs titles ten times more than the text. Pages hidden by `.oharaignore` are not indexed. The website's menu filters by title at once, then adds the pages that match by their text (`GET /api/search`). MCP clients use the same index through `search`.
 
 ## Docs updates
 

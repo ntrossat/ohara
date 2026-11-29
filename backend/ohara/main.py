@@ -10,6 +10,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from urllib.parse import quote
 
+import httpx
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -291,7 +292,10 @@ async def setup_installed(
             return RedirectResponse(f"{config.base_path()}/setup", 303)
         installation_id = installations[0]["id"]
     else:
-        await github.get_installation(settings["app"], installation_id)  # must belong to this app
+        try:
+            await github.get_installation(settings["app"], installation_id)  # must belong to this app
+        except httpx.HTTPStatusError:
+            raise HTTPException(400, "This installation isn't one of Ohara's GitHub App: install the app from the setup page")
     store.update(installation_id=installation_id)
     repos = await installed_repos(settings["app"], installation_id)
     if len(repos) == 1:

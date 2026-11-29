@@ -154,8 +154,9 @@ def extract(tarball: bytes, root: Path) -> None:
 
 
 def swap(new: Path, target: Path) -> None:
-    """Put the folder `new` in place of `target`."""
-    old = target.with_name(target.name + ".old")
+    """Put the folder `new` in place of `target`. The old folder is hidden until it is removed, so a swap inside
+    the snapshot never shows it in the menu or the search."""
+    old = target.with_name(f".{target.name}.old")
     shutil.rmtree(old, ignore_errors=True)
     if target.exists():
         target.rename(old)

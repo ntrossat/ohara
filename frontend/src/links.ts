@@ -4,6 +4,15 @@ import { base } from "./api";
 
 const EXTERNAL = /^[a-z][a-z0-9+.-]*:|^\/\//i;
 
+/** Decode a URL part, or keep it as written when a stray "%" makes it invalid. */
+export function safeDecode(text: string, decode: (text: string) => string = decodeURI): string {
+  try {
+    return decode(text);
+  } catch {
+    return text;
+  }
+}
+
 function normalize(parts: string[]): string[] {
   const out: string[] = [];
   for (const part of parts) {
@@ -24,7 +33,7 @@ export function resolveLink(file: string, href: string): Resolved {
   if (EXTERNAL.test(href)) return { kind: "external", href };
   if (href.startsWith("#")) return { kind: "local", href };
   const [target, hash = ""] = href.split("#");
-  const path = resolve(file, decodeURI(target));
+  const path = resolve(file, safeDecode(target));
   const anchor = hash ? `#${hash}` : "";
   if (path.endsWith(".md")) {
     const page = path.replace(/(^|\/)(index|README)\.md$/, "").replace(/\.md$/, "");
