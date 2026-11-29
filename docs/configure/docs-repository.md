@@ -92,6 +92,8 @@ A page is stale when:
 
 A page without `verified`, or with a value that isn't a date such as `2026-03-01`, never goes stale by age. Pushes to the docs repository itself never flag pages.
 
+On the website, a stale page says why at its top, above the text. Coding assistants get the same reasons through `read_page`, `search`, and `stale_pages`.
+
 Covered repositories must have the GitHub App installed. See [Code repositories](code-repositories.md).
 
 ## Updates

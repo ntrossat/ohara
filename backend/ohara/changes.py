@@ -48,11 +48,17 @@ async def code_pull(token: str, full_name: str, branch: str, private: bool) -> d
 
 
 async def listed(token: str, full_name: str) -> list[dict]:
-    """The open pull requests, without their descriptions."""
+    """The open pull requests, without their descriptions, each with the files it changes, so a page can say
+    that a change to it is waiting."""
     global _listed
     if not _listed or _listed[1] != full_name or time.time() - _listed[0] > LIST_TTL:
         pulls = [summary(pull) for pull in await github.open_pulls(token, full_name)]
-        _listed = (time.time(), full_name, [{key: pull[key] for key in pull if key != "description"} for pull in pulls])
+        files = await asyncio.gather(*(github.pull_files(token, full_name, pull["number"]) for pull in pulls))
+        _listed = (
+            time.time(),
+            full_name,
+            [{key: pull[key] for key in pull if key != "description"} | {"filenames": changed} for pull, changed in zip(pulls, files)],
+        )
     return _listed[2]
 
 

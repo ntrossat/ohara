@@ -298,6 +298,14 @@ async def open_pulls(token: str, full_name: str) -> list[dict]:
     return [pull_fields(pull) for pull in r.json()]
 
 
+async def pull_files(token: str, full_name: str, number: int) -> list[str]:
+    """The files a pull request changes, a renamed one under both its names, up to GitHub's largest page."""
+    r = await client().get(f"{API}/repos/{full_name}/pulls/{number}/files", params={"per_page": PAGE_SIZE}, headers=auth(token))
+    r.raise_for_status()
+    names = [name for changed in r.json() for name in (changed["filename"], changed.get("previous_filename")) if name]
+    return list(dict.fromkeys(names))
+
+
 async def get_pull(token: str, full_name: str, number: int) -> dict | None:
     """A pull request with its state (open, merged, or closed) and the commits it compares, or None without one."""
     r = await client().get(f"{API}/repos/{full_name}/pulls/{number}", headers=auth(token))

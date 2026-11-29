@@ -23,7 +23,7 @@ export default function Docs({ status }: Props) {
   const [unreachable, setUnreachable] = useState(false);
   // The changes to review live under a path no page can have: the list, or one change by its number.
   const review = new RegExp(`^${CHANGES.slice(1)}(?:/(\\d+))?$`).exec(path);
-  const [waiting, setWaiting] = useState(0);
+  const [waiting, setWaiting] = useState<ChangeSummary[]>([]);
   // Folders start folded; the ones leading to the current page unfold.
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
 
@@ -44,9 +44,9 @@ export default function Docs({ status }: Props) {
     countChanges();
   }, []);
 
-  /** The menu counts the changes waiting for review. Without an answer, it shows no count. */
+  /** The menu counts the changes waiting for review, and a page names its own. Without an answer, neither shows. */
   function countChanges() {
-    get<ChangeSummary[]>("/api/changes").then((changes) => setWaiting(changes.length), () => setWaiting(0));
+    get<ChangeSummary[]>("/api/changes").then(setWaiting, () => setWaiting([]));
   }
 
   useEffect(() => {
@@ -152,9 +152,9 @@ export default function Docs({ status }: Props) {
         {!query && (
           <NavLink to={CHANGES} className="nav-link changes">
             Changes
-            {waiting > 0 && (
-              <span className="count" aria-label={`${waiting} to review`}>
-                {waiting}
+            {waiting.length > 0 && (
+              <span className="count" aria-label={`${waiting.length} to review`}>
+                {waiting.length}
               </span>
             )}
           </NavLink>
@@ -205,6 +205,7 @@ export default function Docs({ status }: Props) {
                 ))}
               </p>
             )}
+            {loaded.page && <PageStatus page={loaded.page} waiting={waiting} />}
             {loaded.page ? (
               <Markdown file={loaded.page.file} markdown={loaded.page.markdown} />
             ) : loaded.path ? (
@@ -374,6 +375,37 @@ function Tree({ nodes, here, expanded, onToggle, nested }: TreeProps) {
         ),
       )}
     </ul>
+  );
+}
+
+/** What a reader should know before trusting a page: changes to it wait for review, or it may be out of date. */
+function PageStatus({ page, waiting }: { page: Page; waiting: ChangeSummary[] }) {
+  const changes = waiting.filter((change) => change.filenames.includes(page.file));
+  if (changes.length === 0 && page.stale.length === 0) return null;
+  return (
+    <aside className="notice page-status">
+      {changes.map((change) => (
+        <p key={change.number}>
+          <strong>A change to this page is waiting for review:</strong>{" "}
+          <Link to={`${CHANGES}/${change.number}`}>{change.title}</Link>
+        </p>
+      ))}
+      {page.stale.map((reason, i) => (
+        <p key={i}>
+          <strong>This page may be out of date:</strong>{" "}
+          {/* A reason names the code change by its address: it becomes a link. */}
+          {reason.split(/(https:\/\/[^\s)]+)/).map((part, j) =>
+            j % 2 ? (
+              <a key={j} href={part} target="_blank" rel="noreferrer">
+                see the change
+              </a>
+            ) : (
+              part
+            ),
+          )}
+        </p>
+      ))}
+    </aside>
   );
 }
 

@@ -15,10 +15,10 @@ Before setup finishes, the docs routes and `/mcp` answer `503` with "Ohara is no
 |---|---|---|
 | `GET /api/status` | Everyone | Setup state, docs repository, branch, visibility, the signed-in user, and whether they can read |
 | `GET /api/nav` | Readers | The menu, built from the folder tree |
-| `GET /api/page?path=` | Readers | A page's title, file, Markdown, and for a synced page its `source` (repository, path, edit URL) |
+| `GET /api/page?path=` | Readers | A page's title, file, Markdown, the `stale` reasons (empty when fresh), and for a synced page its `source` (repository, path, edit URL) |
 | `GET /api/search?q=` | Readers | Up to 8 pages containing every word of `q`, best matches first: `path`, `title`, and `snippet`. The last word may be unfinished |
 | `GET /api/files/*` | Readers | Images and other files from the docs repository, with a strict Content-Security-Policy |
-| `GET /api/changes` | Readers | The docs repository's open pull requests, latest change first: number, title, who proposed it, the `agent` that wrote it, branch, draft, date, and GitHub URL. Kept for a minute |
+| `GET /api/changes` | Readers | The docs repository's open pull requests, latest change first: number, title, who proposed it, the `agent` that wrote it, branch, draft, date, GitHub URL, and the `filenames` it changes. Kept for a minute |
 | `GET /api/changes/{number}` | Readers | One pull request: its description, state, last commit (`sha`), each changed file with a page's text `before` and `after`, the `code` pull request it comes with, and `can_approve` for the signed-in user |
 | `POST /api/changes/{number}/approve` | Signed-in users who can write to the docs repository | Merges the pull request as the user, while its last commit is still the `sha` sent. `409` with the reason when GitHub refuses |
 | `GET /api/setup/start?token=&org=` | Everyone | The setup link, when `OHARA_SETUP_TOKEN` is set: unlocks setup in this browser for a day. With `org`, even empty, the setup page then goes straight to GitHub to create the app |

@@ -1148,6 +1148,15 @@ button.nav-folder:hover .nav-toggle {
   color: var(--ink);
 }
 
+.prose .change-bar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.prose .change-bar a:hover .change-file {
+  text-decoration: underline;
+}
+
 .change-fold {
   display: flex;
   align-items: center;
@@ -1313,6 +1322,20 @@ button.nav-folder:hover .nav-toggle {
 
 .prose > .notice {
   margin-top: 0;
+}
+
+.prose > .page-status {
+  margin-bottom: var(--space-8);
+  border-color: var(--clay-line);
+  background: var(--clay-tint);
+}
+
+.prose .page-status p {
+  margin: 0;
+}
+
+.prose .page-status p + p {
+  margin-top: var(--space-2);
 }
 
 .prose > .error {
