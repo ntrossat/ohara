@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Ohara (one central place for all enterprise knowledge) has a first version of the docs website. `README.md` is the source of truth for scope.
+Ohara (one source of truth for a company's documentation) has a first version of the docs website. `README.md` is the source of truth for scope.
 
 ## Commands
 

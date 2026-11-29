@@ -6,11 +6,9 @@
 
 **Write your docs your way. Ohara handles the rest.**
 
-**Decide once. Every agent, developer, and project follows it in minutes.**
-
 **[Live demo](https://documentation.oharadocs.app)**: Ohara's own docs, served by Ohara.
 
-Ohara is an open-source, docs-as-code enterprise documentation manager. Import your docs from Confluence, Jira, Google Drive, or Markdown into one GitHub repository. Ohara keeps them true to the code, and serves them to your team on a website and to AI agents over MCP. When the code changes, AI proposes the matching doc update as a pull request, and a human merges it.
+Ohara is an open-source, docs-as-code enterprise documentation manager: **one source of truth for your company's documentation**, kept up to date without effort. AI agents import your docs from Confluence, Jira, Google Drive, or Markdown into one GitHub repository, and keep them in sync with your sources, through an approval workflow. Ohara serves them to your team on a website, and to your agents over MCP.
 
 ![Change a guideline once, and every project's assistant follows it in minutes](docs/ohara-decide.gif)
 
@@ -18,17 +16,17 @@ Ohara is an open-source, docs-as-code enterprise documentation manager. Import y
 
 ## Why Ohara
 
-- **Decisions take weeks to reach the code.** An architecture or product decision lives in a meeting, a wiki page, and a copy of `CLAUDE.md` in every repository. With Ohara, it is one merged pull request: every coding assistant, in every project, follows it in minutes.
-- **Knowledge is scattered** across Confluence, Jira, Google Drive, and Markdown files. Ohara imports it into one repository.
-- **Docs fall behind the code.** With Ohara, assistants update the docs in the same change as the code, and stale pages are flagged.
+- **Documentation is scattered** across Confluence, Jira, Google Drive, and Markdown files. AI agents import it into one repository.
+- **Docs fall behind their sources.** With Ohara, agents update the docs in the same change as the code, and stale pages are flagged.
+- **Decisions take weeks to reach the code.** An architecture or product decision lives in a meeting, a wiki page, and a copy of `CLAUDE.md` in every repository. With Ohara, it is one merged pull request: every agent, in every project, follows it in minutes.
 
 ## What it does
 
-1. **Collects.** Your agent imports pages from your tools and repositories.
+1. **Collects.** AI agents import pages from your tools and repositories.
 2. **Centralizes.** One GitHub repository, one search, one source of truth.
 3. **Formalizes.** Clean Markdown, with an owner and the code each page covers.
 4. **Keeps it current.** Flags a page when its code changes, and gets the fix proposed.
-5. **Serves.** To people on a website, and to Claude Code, Cursor, or any MCP client.
+5. **Serves.** To people on a website, and to AI agents over MCP.
 
 ## How it works
 
@@ -73,7 +71,7 @@ The full documentation is at [documentation.oharadocs.app](https://documentation
 
 ## Hosted
 
-Ohara is free to self-host, any day. To have it hosted for you, in the United States, Europe, or Asia, join the waitlist at [oharadocs.com](https://oharadocs.com) and see the [pricing](https://oharadocs.com/pricing).
+Ohara is free to self-host, any day. Hosted, we run it for you, with nothing to install: sign in with GitHub, name your library, and install the GitHub App. It runs in the United States, Europe, or Asia, at one price for the whole team, with no fees per user or per reader. Access is by invitation: join the waitlist at [oharadocs.com](https://oharadocs.com) and see the [pricing](https://oharadocs.com/pricing).
 
 ## Contributing
 
