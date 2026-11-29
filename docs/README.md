@@ -4,15 +4,15 @@ covers: [ntrossat/ohara:backend/ohara/docs.py, ntrossat/ohara:backend/ohara/fres
 
 # Ohara
 
-Ohara is an open-source, docs-as-code enterprise documentation manager. It serves the Markdown docs of one GitHub repository to people on a website and to AI agents through MCP. AI proposes every change as a pull request, and a human merges it.
+Ohara is an open-source, docs-as-code enterprise documentation manager: one source of truth for your company's documentation, kept up to date without effort. It serves the Markdown docs of one GitHub repository to your team on a website and to AI agents over MCP. AI agents propose every change as a pull request, and a human merges it.
 
 It does five things:
 
-1. **Collects.** Your agent imports pages from your tools and repositories. See [Chat apps](use/chat-apps.md) and the `/ohara:ingest` command in [Coding assistants](use/coding-assistants.md).
+1. **Collects.** AI agents import pages from your tools and repositories. See [Chat apps](use/chat-apps.md) and the `/ohara:ingest` command in [Coding assistants](use/coding-assistants.md).
 2. **Centralizes.** One GitHub repository, one search, one source of truth.
 3. **Formalizes.** Clean Markdown, with an owner and the code each page covers.
 4. **Keeps it current.** Flags a page when its code changes, and gets the fix proposed.
-5. **Serves.** To people on a website, and to Claude Code, Cursor, or any MCP client.
+5. **Serves.** To people on a website, and to AI agents over MCP.
 
 ## How it works
 
