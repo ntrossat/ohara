@@ -338,13 +338,8 @@ earlier Ohara setup so running this again is safe. Other agents use the equivale
 5. If you are Claude Code, in .claude/settings.json, merge permissions.allow: "mcp__ohara__list_pages", "mcp__ohara__read_page",
    "mcp__ohara__search", "mcp__ohara__stale_pages", "mcp__ohara__check_repository". Leave propose_change out, so each proposal is confirmed.
 
-6. Link the project docs to the code. Offer to propose one change that
-   adds covers entries ("owner/repo:pattern", such as "acme/api:src/billing/*") to the front matter of each
-   project doc page, matching the code that page describes. A push to this repository then flags those pages as
-   stale. Propose it only if the user agrees.
-
-7. Report the files you wrote, the pages you linked, and whether the repository is connected. If it is not, say
-   that covers flags and merging docs pull requests with code branches only work once it is.
+6. Report the files you wrote and whether the repository is connected. If it is not, say that syncing this
+   project's docs and merging docs pull requests with code branches only work once it is.
 """
 
 

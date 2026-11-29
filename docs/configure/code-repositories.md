@@ -7,8 +7,8 @@ verified: 2026-10-09
 
 Code repositories are the repositories that hold your applications. Connect them to Ohara so that:
 
-- pushes flag the pages that describe the changed code;
-- their own docs, if they keep some, appear in Ohara next to the docs repository.
+- their own docs, if they keep some, appear in Ohara next to the docs repository;
+- pushes flag the pages of the docs repository that describe the changed code.
 
 ## Connect a repository
 
@@ -19,20 +19,6 @@ The app is private to the account that created it, so only that account's reposi
 A host can limit the number of code repositories with `OHARA_MAX_CODE_REPOSITORIES` (see [Settings](../install/README.md#settings)). Ohara then works with the first ones the app is installed on, in GitHub's order: pushes to the others flag nothing, their docs aren't synced, and `check_repository` says the repository is past the limit. Removing a repository from the installation makes room for the next one.
 
 In code repositories, Ohara only reads which files changed and the docs of those that opt in to the sync. It never writes to them.
-
-## Flag pages when code changes
-
-Add `covers` to a page's front matter:
-
-```yaml
----
-covers: [acme/api:src/billing/*]
----
-```
-
-When a push to the default branch of `acme/api` changes a matching file, Ohara flags the page with the date, the changed files, and a compare link. Coding assistants see the flag through `stale_pages` and propose an update. The flag stays until the page changes, or for a year. Patterns follow the rules in [Docs repository](docs-repository.md#freshness).
-
-Flags need the webhook: without one, as on a local run, pushes flag nothing. A push that changes more than 300 files may flag only part of them.
 
 ## Docs pull requests from a code branch
 
@@ -76,3 +62,17 @@ Ohara then shows those docs under `repositories/<repository name>/` on the websi
 ### Private code
 
 Synced docs follow the docs repository's access: everyone who can read it can read them. Ohara never syncs a private code repository when the docs repository is public. When a private docs repository is made public, Ohara removes the folders of private code repositories. When a code repository is made private while the docs repository is public, Ohara removes its folder. Both happen within 5 minutes, also without a webhook.
+
+## Flag pages when code changes
+
+Docs synced from a code repository change in the same pull request as the code, so they need nothing more. A page in the docs repository that describes code can name it with `covers` in its front matter:
+
+```yaml
+---
+covers: [acme/api:src/billing/*]
+---
+```
+
+When a push to the default branch of `acme/api` changes a matching file, Ohara flags the page with the date, the changed files, and a compare link. Coding assistants see the flag through `stale_pages` and propose an update. The flag stays until the page changes, or for a year. Patterns follow the rules in [Docs repository](docs-repository.md#freshness).
+
+Flags need the webhook: without one, as on a local run, pushes flag nothing. A push that changes more than 300 files may flag only part of them.

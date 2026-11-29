@@ -60,8 +60,7 @@ Run `/ohara:init` in the project. The assistant:
 3. adds the Ohara server to `.mcp.json`, so the whole team gets it;
 4. writes `.claude/rules/ohara.md`, which Claude Code loads like `CLAUDE.md` (other assistants: a section of `AGENTS.md`), with those pages and the workflow, and removes the "Ohara instructions" section an earlier setup left in `CLAUDE.md`;
 5. allows the read-only Ohara tools in `.claude/settings.json`, so only proposals ask for confirmation;
-6. offers to link the project docs to the code with `covers` entries, in one proposal;
-7. reports the files it wrote, the pages it linked, and whether the repository is connected.
+6. reports the files it wrote and whether the repository is connected.
 
 Running it again is safe: it merges with existing files and replaces its own earlier setup.
 

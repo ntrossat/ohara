@@ -34,8 +34,8 @@ Ohara is an open-source, docs-as-code enterprise documentation manager. AI agent
 
 1. **Collects.** AI agents import pages from your tools and repositories.
 2. **Centralizes.** One GitHub repository, one search, one source of truth.
-3. **Formalizes.** Clean Markdown, with an owner and the code each page covers.
-4. **Keeps it current.** Flags a page when its code changes, and gets the fix proposed.
+3. **Formalizes.** Clean Markdown, with an owner and a verified date on each page.
+4. **Keeps it current.** Docs change with their code, stale pages are flagged, and the fix is proposed.
 5. **Serves.** To people on a website, and to AI agents over MCP.
 
 ## How it works
@@ -48,7 +48,7 @@ Ohara is an open-source, docs-as-code enterprise documentation manager. AI agent
   <tr><td><strong>One docs pull request per code branch</strong></td><td>Linked from the code pull request, so reviewers see both.</td></tr>
   <tr><td><strong>Review on the website</strong></td><td>Every proposed change reads like the page, with what it removes and adds, the agent that wrote it, and a link to its code. One button approves it.</td></tr>
   <tr><td><strong>One search</strong></td><td>The website searches every page's text as you type, and agents search the same pages over MCP.</td></tr>
-  <tr><td><strong>Freshness</strong></td><td>Pages name their owner, their last verified date, and the code they cover. Ohara flags them when that code changes or after six months.</td></tr>
+  <tr><td><strong>Freshness</strong></td><td>Pages name their owner and their last verified date. Ohara flags them after six months, or when code they cover changes.</td></tr>
   <tr><td><strong>Docs next to the code</strong></td><td>A code repository with a <code>.ohara.yml</code> keeps its own docs, and Ohara syncs them on each push.</td></tr>
   <tr><td><strong>Access mirrors GitHub</strong></td><td>A public repository makes a public website. A private one requires GitHub sign-in, and only people who can read the repository can read the docs.</td></tr>
   <tr><td><strong>Self-hosted</strong></td><td>One Docker container, and your docs stay in your GitHub repository.</td></tr>

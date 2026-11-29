@@ -10,8 +10,8 @@ It does five things:
 
 1. **Collects.** AI agents import pages from your tools and repositories. See [Chat apps](use/chat-apps.md) and the `/ohara:ingest` command in [Coding assistants](use/coding-assistants.md).
 2. **Centralizes.** One GitHub repository, one search, one source of truth.
-3. **Formalizes.** Clean Markdown, with an owner and the code each page covers.
-4. **Keeps it current.** Flags a page when its code changes, and gets the fix proposed.
+3. **Formalizes.** Clean Markdown, with an owner and a verified date on each page.
+4. **Keeps it current.** Docs change with their code, stale pages are flagged, and the fix is proposed.
 5. **Serves.** To people on a website, and to AI agents over MCP.
 
 ## How it works
@@ -21,14 +21,13 @@ It does five things:
 1. **Docs repository.** Plain Markdown files in one GitHub repository are the source of truth. The folder tree is the menu, and a page's first heading is its title. See [Docs repository](configure/docs-repository.md).
 2. **Two ways to read.** The website at `OHARA_URL` is for people. The MCP server at `OHARA_URL/mcp` is for AI agents. Both serve the same pages with the same access rules, and both search their text.
 3. **Proposals.** AI never edits the docs directly. An agent calls `propose_change`, and Ohara's GitHub App opens a pull request on the docs repository. A proposal from a code branch, such as `feature/billing` in `api`, goes to one pull request on the `api/feature/billing` branch, which the code pull request links to. People review each proposal on the website, under **Changes**: every page reads as it will, with what the change removes and adds. The change names the agent that wrote it, **See the code** opens the code pull request of the same branch, and **Approve change** merges it.
-4. **Freshness.** Front matter says who owns a page, when it was last verified, and which code it covers. A page is stale when it is unverified for 180 days, or when a push changes the code it covers. Merging a proposal verifies the page.
+4. **Freshness.** Front matter says who owns a page and when it was last verified. A page is stale when it is unverified for 180 days. Merging a proposal verifies the page. A page in the docs repository can also name the code it covers, and a push that changes that code flags it.
 5. **Docs that live with the code.** A code repository with a `.ohara.yml` keeps its docs next to the code. Ohara syncs them into `repositories/<repository>/` on each push, without committing them to the docs repository. See [Code repositories](configure/code-repositories.md).
 
 ```yaml
 ---
 owner: ada
 verified: 2026-03-01
-covers: [acme/api:src/billing/*]
 ---
 ```
 
