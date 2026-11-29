@@ -1,24 +1,34 @@
-# Ohara
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png">
+  <img src="docs/logo-light.png" alt="Ohara" width="180">
+</picture>
+
+# Write your docs your way. Ohara handles the rest.
+
+**One source of truth for your company's documentation**, kept up to date without effort,<br>
+and served to your team and to your agents.
 
 [![Release](https://img.shields.io/github/v/release/ntrossat/ohara)](https://github.com/ntrossat/ohara/releases)
 [![CI](https://github.com/ntrossat/ohara/actions/workflows/ci.yml/badge.svg)](https://github.com/ntrossat/ohara/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/ntrossat/ohara)](LICENSE)
 
-**Write your docs your way. Ohara handles the rest.**
+**[Live demo](https://documentation.oharadocs.app) · [Documentation](https://documentation.oharadocs.app) · [Quick start](#quick-start) · [Hosted](#hosted)**
 
-**[Live demo](https://documentation.oharadocs.app)**: Ohara's own docs, served by Ohara.
+<img src="docs/banner.png" alt="A doc page updated after its code changed: the outdated sentence is struck, the fix is highlighted, and one button approves it" width="830">
 
-Ohara is an open-source, docs-as-code enterprise documentation manager: **one source of truth for your company's documentation**, kept up to date without effort. AI agents import your docs from Confluence, Jira, Google Drive, or Markdown into one GitHub repository, and keep them in sync with your sources, through an approval workflow. Ohara serves them to your team on a website, and to your agents over MCP.
+When the code changes, an agent proposes the doc update, and a human approves it. [Watch the full video (1 min)](https://github.com/ntrossat/ohara/releases/download/v0.1.0/ohara-demo.mp4)
 
-![Change a guideline once, and every project's assistant follows it in minutes](docs/ohara-decide.gif)
+</div>
 
-[Watch the full video (1 min)](https://github.com/ntrossat/ohara/releases/download/v0.1.0/ohara-demo.mp4)
+Ohara is an open-source, docs-as-code enterprise documentation manager. AI agents import your docs from Confluence, Jira, Google Drive, or Markdown into one GitHub repository, and keep them in sync with your sources, through an approval workflow. Ohara serves them to your team on a website, and to your agents over MCP.
 
 ## Why Ohara
 
-- **Documentation is scattered** across Confluence, Jira, Google Drive, and Markdown files. AI agents import it into one repository.
-- **Docs fall behind their sources.** With Ohara, agents update the docs in the same change as the code, and stale pages are flagged.
-- **Decisions take weeks to reach the code.** An architecture or product decision lives in a meeting, a wiki page, and a copy of `CLAUDE.md` in every repository. With Ohara, it is one merged pull request: every agent, in every project, follows it in minutes.
+| Documentation is scattered | Docs fall behind their sources | Decisions take weeks to reach the code |
+|---|---|---|
+| It lives across Confluence, Jira, Google Drive, and Markdown files. AI agents import it into one repository. | Agents update the docs in the same change as the code, and stale pages are flagged. | With Ohara, a decision is one merged pull request: every agent, in every project, follows it in minutes. |
 
 ## What it does
 
@@ -32,15 +42,17 @@ Ohara is an open-source, docs-as-code enterprise documentation manager: **one so
 
 ![How Ohara works](docs/overview.svg)
 
-- **Live guidelines.** Agents read the guidelines from Ohara when they work, not from copies in each repository. A merged change reaches every project on its next task.
-- **Docs as code.** Plain Markdown in a GitHub repository. Folders become the menu. Every change is a pull request.
-- **One docs pull request per code branch**, linked from the code pull request, so reviewers see both.
-- **Review on the website.** Every proposed change reads like the page, with what it removes and adds, the agent that wrote it, and a link to its code. One button approves it.
-- **One search.** The website searches every page's text as you type, and agents search the same pages over MCP.
-- **Freshness.** Pages name their owner, their last verified date, and the code they cover. Ohara flags them when that code changes or after six months.
-- **Docs next to the code.** A code repository with a `.ohara.yml` keeps its own docs, and Ohara syncs them on each push.
-- **Access mirrors GitHub.** A public repository makes a public website. A private one requires GitHub sign-in, and only people who can read the repository can read the docs.
-- **Self-hosted.** One Docker container, and your docs stay in your GitHub repository.
+<table>
+  <tr><td><strong>Live guidelines</strong></td><td>Agents read the guidelines from Ohara when they work, not from copies in each repository. A merged change reaches every project on its next task.</td></tr>
+  <tr><td><strong>Docs as code</strong></td><td>Plain Markdown in a GitHub repository. Folders become the menu. Every change is a pull request.</td></tr>
+  <tr><td><strong>One docs pull request per code branch</strong></td><td>Linked from the code pull request, so reviewers see both.</td></tr>
+  <tr><td><strong>Review on the website</strong></td><td>Every proposed change reads like the page, with what it removes and adds, the agent that wrote it, and a link to its code. One button approves it.</td></tr>
+  <tr><td><strong>One search</strong></td><td>The website searches every page's text as you type, and agents search the same pages over MCP.</td></tr>
+  <tr><td><strong>Freshness</strong></td><td>Pages name their owner, their last verified date, and the code they cover. Ohara flags them when that code changes or after six months.</td></tr>
+  <tr><td><strong>Docs next to the code</strong></td><td>A code repository with a <code>.ohara.yml</code> keeps its own docs, and Ohara syncs them on each push.</td></tr>
+  <tr><td><strong>Access mirrors GitHub</strong></td><td>A public repository makes a public website. A private one requires GitHub sign-in, and only people who can read the repository can read the docs.</td></tr>
+  <tr><td><strong>Self-hosted</strong></td><td>One Docker container, and your docs stay in your GitHub repository.</td></tr>
+</table>
 
 ## Commands
 
