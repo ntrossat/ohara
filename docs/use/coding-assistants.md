@@ -1,6 +1,6 @@
 ---
 covers: [ntrossat/ohara:backend/ohara/mcp_server.py, ntrossat/ohara:backend/ohara/oauth.py]
-verified: 2026-10-09
+verified: 2026-11-30
 ---
 
 # Coding assistants

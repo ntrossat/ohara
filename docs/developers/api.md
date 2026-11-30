@@ -1,6 +1,6 @@
 ---
 covers: [ntrossat/ohara:backend/ohara/main.py, ntrossat/ohara:backend/ohara/mcp_server.py, ntrossat/ohara:backend/ohara/changes.py]
-verified: 2026-10-09
+verified: 2026-11-30
 ---
 
 # API
@@ -15,7 +15,7 @@ Before setup finishes, the docs routes and `/mcp` answer `503` with "Ohara is no
 |---|---|---|
 | `GET /api/status` | Everyone | Setup state, docs repository, branch, visibility, the signed-in user, and whether they can read |
 | `GET /api/nav` | Readers | The menu, built from the folder tree |
-| `GET /api/page?path=` | Readers | A page's title, file, Markdown, the `stale` reasons (empty when fresh), and for a synced page its `source` (repository, path, edit URL) |
+| `GET /api/page?path=` | Readers | A page's title, file, Markdown, its `owner` and `verified` date, the `stale` reasons (empty when fresh), and for a synced page its `source` (repository, path, edit URL) |
 | `GET /api/search?q=` | Readers | Up to 8 pages containing every word of `q`, best matches first: `path`, `title`, and `snippet`. The last word may be unfinished |
 | `GET /api/files/*` | Readers | Images and other files from the docs repository, with a strict Content-Security-Policy |
 | `GET /api/changes` | Readers | The docs repository's open pull requests, latest change first: number, title, who proposed it, the `agent` that wrote it, branch, draft, date, GitHub URL, and the `filenames` it changes. Kept for a minute |

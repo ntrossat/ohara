@@ -1,4 +1,5 @@
 ---
+verified: 2026-11-30
 covers: [ntrossat/ohara:Dockerfile, ntrossat/ohara:compose.yml, ntrossat/ohara:.github/workflows/*, ntrossat/ohara:backend/ohara/db.py, ntrossat/ohara:backend/ohara/store.py]
 ---
 
