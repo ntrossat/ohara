@@ -13,7 +13,7 @@ Ohara is one FastAPI process that serves the React website, a JSON API, and an M
 
 | Module | Responsibility |
 |---|---|
-| `main.py` | Routes: setup, sign-in, docs API, the webhook, and the React app. Startup and background tasks |
+| `main.py` | Routes: setup, sign-in, docs API, the webhook, `robots.txt` and `sitemap.xml`, and the React app. Startup and background tasks |
 | `github.py` | Every GitHub call, through one shared client with a timeout, keeping only the fields Ohara uses: the app manifest, installation tokens, repository contents and tarballs, pull requests and their merge, user sign-in, webhook signatures |
 | `docs.py` | The snapshot: tarball extraction, navigation, page lookup, and the pages it puts in the search index |
 | `freshness.py` | Owners, verified dates, `covers`, stale flags, and front matter edits |
@@ -47,7 +47,7 @@ Ohara is one FastAPI process that serves the React website, a JSON API, and an M
 | `Mark.tsx` | The Ohara logo |
 | `styles.css` | Design tokens and styles |
 
-The server adds `<meta name="ohara-base">` to the page with the path of `OHARA_URL`, so the app works under a path.
+The server adds `<meta name="ohara-base">` to the page with the path of `OHARA_URL`, so the app works under a path. For a public docs repository, it also fills the page's head for search engines and link previews: the title, the first paragraph as the description, the canonical link, and the Open Graph tags of the docs page at that path.
 
 ## State
 

@@ -29,6 +29,10 @@ REPOSITORIES = "repositories"  # synced code repository docs, owned by Ohara rat
 lock = asyncio.Lock()  # one write to the snapshot at a time
 FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n?", re.S)
 HEADING = re.compile(r"^#\s+(.+?)\s*#*\s*$", re.M)
+CODE_BLOCK = re.compile(r"^(```|~~~).*?^\1[^\n]*$", re.M | re.S)
+NOT_TEXT = re.compile(r"#|!\[|\||<|>|[-*+] |\d+\. ")  # what starts a heading, image, table, HTML, quote, or list
+LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
+SUMMARY_LENGTH = 160  # characters
 
 
 def parse(text: str) -> tuple[dict, str]:
@@ -55,6 +59,20 @@ def page_info(path: Path) -> tuple[dict, str, str]:
     fallback = humanize(path.parent.name if path.name in INDEX_NAMES else path.stem)
     title = str(meta.get("title") or (heading.group(1) if heading else fallback))
     return meta, body, title
+
+
+def summary(markdown: str) -> str:
+    """A page's first paragraph as plain text, for search engines and link previews. Empty when it has none."""
+    for block in CODE_BLOCK.sub("", markdown).split("\n\n"):
+        block = block.strip()
+        if not block or NOT_TEXT.match(block):
+            continue
+        text = " ".join(re.sub(r"[*`]", "", LINK.sub(r"\1", block)).split())
+        if len(text) > SUMMARY_LENGTH:
+            text = text[:SUMMARY_LENGTH].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
+        if text:
+            return text
+    return ""
 
 
 def order_of(meta: dict) -> float | None:

@@ -1,6 +1,8 @@
 import io
 import os
 import tarfile
+import tempfile
+from pathlib import Path
 
 import pytest
 from cryptography.hazmat.primitives import serialization
@@ -12,6 +14,10 @@ from ohara import docs, store
 REPO = "acme/handbook"
 URL = "https://docs.example.com"
 os.environ["OHARA_URL"] = URL  # before any test imports ohara.main, which builds the OAuth routes from it
+STATIC = Path(tempfile.mkdtemp())  # a built React app, which ohara.main looks for when imported
+(STATIC / "assets").mkdir()
+(STATIC / "index.html").write_text("<!doctype html>\n<html>\n  <head>\n    <title>Ohara</title>\n  </head>\n  <body></body>\n</html>\n")
+os.environ["OHARA_STATIC_DIR"] = str(STATIC)
 
 
 @pytest.fixture(autouse=True)

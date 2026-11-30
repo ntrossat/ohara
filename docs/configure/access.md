@@ -15,6 +15,8 @@ To give someone access, add them to the repository, or to a team that can read i
 
 Changing the repository's visibility on GitHub changes who can read Ohara as soon as the webhook arrives, and within 5 minutes without one.
 
+Public docs are open to search engines too: each page has its own title, description, and link preview, and Ohara serves a `robots.txt` and a `sitemap.xml` of the pages. Private docs ask search engines to stay out, and show them nothing of the pages.
+
 ## What people can do
 
 | Action | Needs |
