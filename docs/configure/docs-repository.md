@@ -82,7 +82,7 @@ origin: https://acme.atlassian.net/wiki/spaces/ENG/pages/42
 
 | Field | Meaning |
 |---|---|
-| `owner` | Who keeps the page up to date |
+| `owner` | Who keeps the page up to date. The website shows it at the foot of the page, with the `verified` date |
 | `verified` | The date a human last verified the page. Each proposal sets it to the day of the proposal, so merging the proposal verifies the page |
 | `covers` | Optional, for a page that describes code. The code the page describes, as a list of `owner/repository:pattern`, or a single one. Patterns start at the repository root and are case-sensitive. `*` also matches across folders, so `src/billing/*` covers the whole folder, while `src/billing` only matches a file of that name |
 | `origin` | Optional, for an imported page. The link of the source it came from, or a list of links. `/ohara:ingest` sets it, and re-reads it to refresh the page. Ohara itself never opens the link |

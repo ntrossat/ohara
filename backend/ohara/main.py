@@ -494,8 +494,13 @@ def page(path: str = "") -> dict:
     found = docs.read_page(config.docs_dir(), path)
     if not found:
         raise HTTPException(404, "Page not found")
-    stale = freshness.status(config.docs_dir(), found)["stale"]
-    return {key: found[key] for key in ("title", "file", "markdown")} | {"source": source_of(found), "stale": stale}
+    fresh = freshness.status(config.docs_dir(), found)
+    return {key: found[key] for key in ("title", "file", "markdown")} | {
+        "source": source_of(found),
+        "owner": fresh["owner"],
+        "verified": fresh["verified"],
+        "stale": fresh["stale"],
+    }
 
 
 @app.get("/api/search", dependencies=[Depends(require_reader)])

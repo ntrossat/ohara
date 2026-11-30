@@ -220,6 +220,7 @@ export default function Docs({ status }: Props) {
 
             {loaded.page && (
               <footer className="page-footer">
+                <PageFacts page={loaded.page} />
                 <a
                   className="suggest"
                   href={loaded.page.source?.edit_url ?? `${repoUrl}/edit/${status.branch}/${loaded.page.file}`}
@@ -407,6 +408,13 @@ function PageStatus({ page, waiting }: { page: Page; waiting: ChangeSummary[] })
       ))}
     </aside>
   );
+}
+
+/** Who keeps the page up to date, and when a human last verified it, from its front matter. Each only when set. */
+function PageFacts({ page }: { page: Page }) {
+  const verified = page.verified && new Date(`${page.verified}T00:00:00`).toLocaleDateString(undefined, { dateStyle: "medium" });
+  const facts = [page.owner && `Owned by ${page.owner}`, verified && `Verified ${verified}`].filter(Boolean);
+  return facts.length ? <p className="page-facts">{facts.join(" · ")}</p> : null;
 }
 
 function Empty({ title, children }: { title: string; children: ReactNode }) {

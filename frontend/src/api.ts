@@ -12,7 +12,15 @@ export type Status =
 export type NavNode = { title: string; path: string | null; folder?: string; children: NavNode[] };
 type Source = { repo: string; path: string; edit_url: string };
 /** `stale` says why the page may be out of date: empty when it is fresh. */
-export type Page = { title: string; file: string; markdown: string; source: Source | null; stale: string[] };
+export type Page = {
+  title: string;
+  file: string;
+  markdown: string;
+  source: Source | null;
+  owner: string | null;
+  verified: string | null;
+  stale: string[];
+};
 /** A page whose title or text matches a search, with the words around the match. */
 export type SearchResult = { path: string; title: string; snippet: string };
 
