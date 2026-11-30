@@ -1,4 +1,5 @@
-FROM node:24-alpine AS frontend
+# Built on the builder's own platform: its output is static files, the same for every platform.
+FROM --platform=$BUILDPLATFORM node:24-alpine AS frontend
 WORKDIR /app
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
