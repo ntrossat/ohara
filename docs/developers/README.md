@@ -12,7 +12,7 @@ How Ohara is built, and how to change it.
 | [Architecture](architecture.md) | Components, state, authentication, the sync, and how a request flows |
 | [API](api.md) | HTTP routes, GitHub webhook events, and the MCP server's tools and prompts |
 | [Development](development.md) | Run Ohara locally, test it, and contribute |
-| [Customize](customize.md) | Change the look, the assistant instructions, the tools, and the sync rules |
+| [Customize](customize.md) | Change the look, the assistant instructions, the tools, and the limits |
 
 ## Stack
 
