@@ -3,8 +3,10 @@ and the React app."""
 
 import asyncio
 import functools
+import html
 import json
 import logging
+import re
 import secrets
 import time
 from collections.abc import AsyncIterator
@@ -666,6 +668,35 @@ app.router.add_route("/mcp", mcp_server.app, methods=["GET", "POST", "DELETE"], 
 app.router.routes.extend(mcp_server.oauth_routes())
 
 
+# Search engines and link previews: public docs only
+
+
+def public_repo() -> str | None:
+    """The docs repository's name when anyone can read the docs, which search engines and link previews then can too."""
+    settings = store.load()
+    return settings["repo"]["full_name"] if store.configured(settings) and not settings["repo"]["private"] else None
+
+
+def page_url(path: str) -> str:
+    return f"{config.base_url()}/{quote(path)}"
+
+
+@app.get("/robots.txt", include_in_schema=False)
+def robots() -> PlainTextResponse:
+    if not public_repo():
+        return PlainTextResponse("User-agent: *\nDisallow: /\n")
+    return PlainTextResponse(f"User-agent: *\nDisallow: {config.base_path()}/api/\n\nSitemap: {page_url('sitemap.xml')}\n")
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def sitemap() -> Response:
+    if not public_repo():
+        raise HTTPException(404, "No sitemap: the docs are private")
+    urls = "".join(f"  <url><loc>{html.escape(page_url(path))}</loc></url>\n" for path, _, _ in docs.pages(config.docs_dir()))
+    xml = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
+    return Response(xml, media_type="application/xml")
+
+
 # React app
 
 
@@ -680,15 +711,38 @@ if (static / "index.html").exists():
         candidate = (static / path).resolve()
         if path and candidate.is_relative_to(static.resolve()) and candidate.is_file():
             return FileResponse(candidate)
-        return HTMLResponse(index_html())
+        return HTMLResponse(page_html(path))
 
 
 @functools.cache
 def index_html() -> str:
     """The React app's page, with its assets and routes moved under the base path."""
     base = config.base_path()
-    html = (static / "index.html").read_text().replace('="./', f'="{base}/')
-    return html.replace("<head>", f'<head>\n    <meta name="ohara-base" content="{base}" />', 1)
+    page = (static / "index.html").read_text().replace('="./', f'="{base}/')
+    return page.replace("<head>", f'<head>\n    <meta name="ohara-base" content="{base}" />', 1)
+
+
+def page_html(path: str) -> str:
+    """The React app's page, with the title, description, and link preview tags of the public docs page at `path`.
+    Private docs, and any other path, keep the app's own title and nothing else."""
+    repo = public_repo()
+    found = docs.read_page(config.docs_dir(), path) if repo else None
+    if not found:
+        return index_html()
+    texts = (f"{found['title']} – {repo}", docs.summary(found["markdown"]), page_url(path.strip("/")))
+    title, description, url = (html.escape(text) for text in texts)
+    tags = [
+        f'<link rel="canonical" href="{url}" />',
+        f'<meta property="og:site_name" content="{html.escape(repo)}" />',
+        f'<meta property="og:title" content="{title}" />',
+        f'<meta property="og:url" content="{url}" />',
+        '<meta property="og:type" content="article" />',
+        '<meta name="twitter:card" content="summary" />',
+    ]
+    if description:
+        tags += [f'<meta name="description" content="{description}" />', f'<meta property="og:description" content="{description}" />']
+    page = re.sub(r"<title>.*?</title>", lambda _: f"<title>{title}</title>", index_html(), count=1)
+    return page.replace("</head>", "".join(f"  {tag}\n  " for tag in tags) + "</head>", 1)
 
 
 class BasePath:

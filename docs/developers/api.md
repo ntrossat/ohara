@@ -34,7 +34,8 @@ Before setup finishes, the docs routes and `/mcp` answer `503` with "Ohara is no
 | `POST /api/github/webhook` | GitHub, signed | Events, below |
 | `GET`, `POST`, `DELETE /mcp` | Readers | The MCP server |
 | `/.well-known/*`, `/register`, `/authorize`, `/token`, `/revoke` | MCP clients | OAuth for MCP clients |
-| `/setup`, `/oauth/consent`, any other path | Everyone | The React app, which picks the screen |
+| `GET /robots.txt`, `GET /sitemap.xml` | Everyone | For search engines: public docs are open apart from the API, with every page in the sitemap. Private docs ask not to be crawled, and have no sitemap (`404`) |
+| `/setup`, `/oauth/consent`, any other path | Everyone | The React app, which picks the screen. For a public docs page, with its title, description, and link preview tags |
 
 "Readers" means everyone for a public docs repository, and signed-in users who can read it for a private one. Others get `401` (not signed in) or `403` (no access).
 
