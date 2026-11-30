@@ -84,7 +84,7 @@ def manifest(base_url: str) -> dict:
         "default_permissions": {"contents": "write", "pull_requests": "write", "metadata": "read"},
     }
     if is_public(base_url):
-        # Without a webhook (local runs), docs refresh when Ohara restarts.
+        # Without a webhook (local runs), Ohara asks GitHub for new commits instead (see main.poll).
         app["hook_attributes"] = {"url": f"{base_url}/api/github/webhook"}
         app["default_events"] = ["push", "repository"]
     return app
@@ -171,6 +171,15 @@ async def tarball(token: str, full_name: str, ref: str) -> bytes:
     r = await client().get(f"{API}/repos/{full_name}/tarball/{ref}", headers=auth(token))
     r.raise_for_status()
     return r.content
+
+
+async def head(token: str, full_name: str, branch: str) -> str | None:
+    """The latest commit of a branch, or None when it has none, as in an empty repository."""
+    r = await client().get(f"{API}/repos/{full_name}/commits/{branch}", headers=auth(token) | {"Accept": "application/vnd.github.sha"})
+    if r.status_code in (404, 409):
+        return None
+    r.raise_for_status()
+    return r.text.strip()
 
 
 # Code changes

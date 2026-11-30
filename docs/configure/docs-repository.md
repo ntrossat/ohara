@@ -69,13 +69,14 @@ Pages are Markdown with GitHub's extensions, such as tables and task lists. Head
 
 ## Freshness
 
-Optional front matter tells Ohara who keeps a page up to date, when a human last checked it, and which code it describes.
+Optional front matter tells Ohara who keeps a page up to date and when a human last checked it. A page that describes code kept in another repository can also name that code, and an imported page names where it came from.
 
 ```markdown
 ---
 owner: ada
 verified: 2026-03-01
 covers: [acme/api:src/billing/*, acme/web:src/checkout/*]
+origin: https://acme.atlassian.net/wiki/spaces/ENG/pages/42
 ---
 ```
 
@@ -83,7 +84,8 @@ covers: [acme/api:src/billing/*, acme/web:src/checkout/*]
 |---|---|
 | `owner` | Who keeps the page up to date |
 | `verified` | The date a human last verified the page. Each proposal sets it to the day of the proposal, so merging the proposal verifies the page |
-| `covers` | The code the page describes, as a list of `owner/repository:pattern`, or a single one. Patterns start at the repository root and are case-sensitive. `*` also matches across folders, so `src/billing/*` covers the whole folder, while `src/billing` only matches a file of that name |
+| `covers` | Optional, for a page that describes code. The code the page describes, as a list of `owner/repository:pattern`, or a single one. Patterns start at the repository root and are case-sensitive. `*` also matches across folders, so `src/billing/*` covers the whole folder, while `src/billing` only matches a file of that name |
+| `origin` | Optional, for an imported page. The link of the source it came from, or a list of links. `/ohara:ingest` sets it, and re-reads it to refresh the page. Ohara itself never opens the link |
 
 A page is stale when:
 
@@ -98,4 +100,4 @@ Covered repositories must have the GitHub App installed. See [Code repositories]
 
 ## Updates
 
-A merge to the default branch updates the website within seconds: GitHub notifies Ohara, which downloads the new version and rebuilds the search index. Without a webhook, the website updates when Ohara restarts. Readers never see a half-updated site. Changing the repository's visibility on GitHub changes who can read the website.
+A merge to the default branch updates the website within seconds: GitHub notifies Ohara, which downloads the new version and rebuilds the search index. When the app was created without a webhook, as on a local run, Ohara asks GitHub for new commits every 5 minutes instead. Readers never see a half-updated site. Changing the repository's visibility on GitHub changes who can read the website.

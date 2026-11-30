@@ -80,7 +80,7 @@ Access is enforced before any tool runs: for a private docs repository, only cal
 | How long the list of changes is kept | `LIST_TTL` in `changes.py` |
 | Length kept of an agent's name | `AGENT_LENGTH` in `changes.py` |
 | Access check interval | `CHECK_INTERVAL` in `sessions.py` |
-| Visibility check interval, for missed webhooks | `REFRESH_INTERVAL` in `main.py` |
+| Visibility check interval, for missed webhooks, and how often an app without a webhook asks for new commits | `REFRESH_INTERVAL` in `main.py` |
 
 ## Deployment
 

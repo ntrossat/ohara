@@ -39,7 +39,7 @@ cd frontend && npm install && npm run dev
 
 Open `http://localhost:5173`. In this mode, the backend serves no React app, and `uvicorn` doesn't read `.env`: set `OHARA_URL` to the Vite address so GitHub sends you back to it. Vite only proxies `/api`, so connect MCP clients to the backend on port 8000, or use `make dev`.
 
-A local address has no webhook: GitHub can't reach it, so the setup creates the app without one. Restart Ohara to pick up docs and code changes.
+A local address has no webhook: GitHub can't reach it, so the setup creates the app without one. Ohara asks GitHub for new commits every 5 minutes instead, or restart it to pick up docs and code changes at once.
 
 A local instance creates its own GitHub App. If you install it on the same repositories as a production instance, both act on them: proposals from a local instance open pull requests on the same docs repository. Use a separate docs repository for development.
 

@@ -414,3 +414,64 @@ def test_refresh_removes_code_repositories_made_private_from_public_docs(configu
     refresh_mocks(monkeypatch, {"full_name": REPO, "private": False, "default_branch": "main"}, code, seen)
     asyncio.run(main.refresh())
     assert seen == ["acme/api"]
+
+
+def poll_mocks(monkeypatch, configure, app_credentials, heads, seen):
+    """An instance whose app has no webhook, with the latest commit of each repository's default branch."""
+    configure(private=True)
+    store.update(app=app_credentials | {"webhook_secret": None})
+    docs_repo = {"full_name": REPO, "private": True, "default_branch": "main"}
+    code = [{"full_name": "acme/api", "name": "api", "private": True, "default_branch": "main"}]
+    refresh_mocks(monkeypatch, docs_repo, [docs_repo | {"name": "handbook"}, *code], seen)
+
+    async def head(_, full_name, branch):
+        return heads.get(full_name)
+
+    async def check(push):
+        seen.append((push["repository"]["full_name"], push["before"], push["after"]))
+
+    monkeypatch.setattr(main.github, "head", head)
+    monkeypatch.setattr(main, "safe_check_code", check)
+
+
+def test_without_a_webhook_a_new_docs_commit_rebuilds_the_site(configure, app_credentials, monkeypatch):
+    seen, heads = [], {REPO: "aaa"}
+    poll_mocks(monkeypatch, configure, app_credentials, heads, seen)
+    asyncio.run(main.refresh())
+    assert seen == []  # the first commit seen is only remembered
+    asyncio.run(main.refresh())
+    assert seen == []
+    heads[REPO] = "bbb"
+    asyncio.run(main.refresh())
+    assert seen == ["docs"]
+
+
+def test_without_a_webhook_a_new_code_commit_is_checked_like_a_push(configure, app_credentials, monkeypatch):
+    seen, heads = [], {"acme/api": "aaa"}
+    poll_mocks(monkeypatch, configure, app_credentials, heads, seen)
+    asyncio.run(main.refresh())
+    heads["acme/api"] = "bbb"
+    asyncio.run(main.refresh())
+    assert seen == [("acme/api", "aaa", "bbb")]
+
+
+def test_with_a_webhook_new_commits_are_left_to_it(configure, monkeypatch):
+    configure(private=True)
+    seen = []
+    refresh_mocks(monkeypatch, {"full_name": REPO, "private": True, "default_branch": "main"}, [], seen)
+
+    async def head(*_):
+        raise AssertionError("a webhook delivers the pushes")
+
+    monkeypatch.setattr(main.github, "head", head)
+    asyncio.run(main.refresh())
+    asyncio.run(main.refresh())
+    assert seen == []
+
+
+@respx.mock
+def test_head_is_the_latest_commit_of_a_branch_and_none_in_an_empty_repository():
+    respx.get(f"{CODE}/commits/main").mock(return_value=httpx.Response(200, text="abc123\n"))
+    respx.get(f"{CODE}/commits/empty").mock(return_value=httpx.Response(409, json={"message": "Git Repository is empty."}))
+    assert asyncio.run(main.github.head("ghs_app", "acme/api", "main")) == "abc123"
+    assert asyncio.run(main.github.head("ghs_app", "acme/api", "empty")) is None

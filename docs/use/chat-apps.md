@@ -45,6 +45,8 @@ Chat apps don't show MCP prompts, so the `import_docs` tool gives them the steps
 
 The app removes secrets and personal data before proposing, and lists what it removed in each pull request. To change an open pull request, ask the app to revise it: it sends the pull request's link with the new proposal.
 
+Each imported page keeps the link of its source. To bring those pages up to date later, ask: "Refresh the pages imported into Ohara from their sources."
+
 ## Access
 
 | You have | You can |

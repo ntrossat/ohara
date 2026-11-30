@@ -24,7 +24,7 @@ Before setup finishes, the docs routes and `/mcp` answer `503` with "Ohara is no
 | `GET /api/setup/start?token=&org=` | Everyone | The setup link, when `OHARA_SETUP_TOKEN` is set: unlocks setup in this browser for a day. With `org`, even empty, the setup page then goes straight to GitHub to create the app |
 | `GET /api/setup/manifest?org=` | Before setup | The GitHub App manifest and the form action. `org` creates the app under an organization |
 | `GET /api/setup/callback` | Before setup | GitHub's return after creating the app |
-| `GET /api/setup/installed` | Once the app exists | GitHub's return after an install. Picks the docs repository when the installation has only one. Redirects to the website once set up |
+| `GET /api/setup/installed` | Once the app exists | GitHub's return after an install. Picks the docs repository when the installation has only one, then redirects to `/setup?connected`, the page that connects a coding assistant. Redirects to the website once set up |
 | `GET /api/setup/repositories` | Before setup | The installation's repositories |
 | `POST /api/setup/repository` | Before setup | Choose the docs repository |
 | `GET /api/auth/login` | Everyone | Start GitHub sign-in |
@@ -57,10 +57,10 @@ Streamable HTTP, stateless, at `/mcp`. Callers send `Authorization: Bearer` with
 
 | Tool | Arguments | Returns |
 |---|---|---|
-| `list_pages` | None | Each page's `path`, `title` with its folders, and `source` for synced pages |
+| `list_pages` | None | Each page's `path`, `title` with its folders, `source` for synced pages, and `origin` for imported pages |
 | `search` | `query` | Up to 20 pages containing every word: `path`, `title`, `snippet`, `stale` reasons, and `source` |
-| `read_page` | `path` (empty for the home page) | Title, Markdown, owner, verified date, covers, stale reasons, `order`, `source` |
-| `stale_pages` | None | Stale pages: `path`, `title`, `owner`, `verified`, `covers`, and the `stale` reasons |
+| `read_page` | `path` (empty for the home page) | Title, Markdown, owner, verified date, covers, `origin`, stale reasons, `order`, `source` |
+| `stale_pages` | None | Stale pages: `path`, `title`, `owner`, `verified`, `covers`, `origin`, and the `stale` reasons |
 | `check_repository` | `repository` (`owner/name`) | `connected`, `reason`, `settings_url`, synced `docs` paths, `synced_folder` |
 | `propose_change` | `title`, `description`, `pages` (`path`, `markdown`), and optionally `project` and `branch`, or `pull_request` (a URL or number) | The pull request URL |
 | `import_docs` | None | The `ingest` prompt's steps, for clients without prompts, such as chat apps |

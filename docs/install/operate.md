@@ -100,7 +100,7 @@ The docs repository and its pull requests stay on GitHub.
 
 | Symptom | Cause and fix |
 |---|---|
-| The website doesn't update after a merge | GitHub can't reach the webhook. Check that `OHARA_URL` is public, and look at **Recent Deliveries** in the app's settings on GitHub. Restarting Ohara also updates the docs |
+| The website doesn't update after a merge | GitHub can't reach the webhook. Check that `OHARA_URL` is public, and look at **Recent Deliveries** in the app's settings on GitHub. Restarting Ohara also updates the docs. An app created without a webhook, as on a local run, updates within 5 minutes instead |
 | The website shows old docs, and the logs say `sync failed` | Ohara can't read the docs repository: the app was removed from it, or the repository was renamed or deleted. Ohara keeps serving the last copy. Add the app back to the repository, or start over |
 | The API or MCP server answers "Ohara is not set up yet" | Setup didn't finish. Open `OHARA_URL` and complete it |
 | Coding assistants can't sign in | MCP sign-in needs an `https://` address or `localhost`. Otherwise, send a GitHub token as `Authorization: Bearer` |

@@ -400,6 +400,18 @@ pre {
   margin-bottom: 0;
 }
 
+.steps .command {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--bg-2);
+  color: var(--ink);
+  font-size: var(--size-code);
+}
+
 .steps label {
   display: block;
   margin-bottom: var(--space-2);
