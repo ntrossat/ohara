@@ -85,7 +85,7 @@ def test_install_selects_the_repository_and_syncs(client, app_credentials, data_
         return_value=httpx.Response(200, content=tarball({"README.md": "# Welcome"}))
     )
     response = client.get("/api/setup/installed", params={"installation_id": 42})
-    assert response.headers["location"] == "/"
+    assert response.headers["location"] == "/setup?connected"  # the page that connects a coding assistant
     assert store.load()["repo"] == github.repo_summary(repo)
     assert (data_dir / "docs/README.md").read_text() == "# Welcome"
 

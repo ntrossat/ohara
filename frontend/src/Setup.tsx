@@ -149,7 +149,7 @@ function RepositoryChoice({ installUrl }: { installUrl: string }) {
     setError("");
     try {
       await post("/api/setup/repository", { full_name: chosen });
-      location.assign(`${base}/`);
+      location.assign(`${base}/setup?connected`);
     } catch {
       setError("Ohara couldn't use this repository. Check that the app is still installed on it, then try again.");
       setBusy(false);
@@ -205,5 +205,48 @@ function RepositoryChoice({ installUrl }: { installUrl: string }) {
       </div>
       {error && <p className="error">{error}</p>}
     </form>
+  );
+}
+
+// Where setup ends: the docs are online, and reading them from a coding assistant is the next step.
+export function Connected() {
+  return (
+    <div className="setup">
+      <Mark />
+      <main className="setup-grid">
+        <div>
+          <p className="status-line">docs connected</p>
+          <h1 className="display">Connect your coding assistant</h1>
+          <p className="setup-text">
+            Your docs are online. Coding assistants read them and propose changes through Ohara, and a human
+            approves each one.
+          </p>
+        </div>
+
+        <ol className="steps">
+          <li className="current">
+            <span className="step-number">01</span>
+            <div>
+              <h2>Add Ohara to your assistant</h2>
+              <p>In Claude Code, run this in a terminal. Any other MCP client connects to the same address.</p>
+              <pre className="command">claude mcp add --transport http ohara {location.origin + base}/mcp</pre>
+            </div>
+          </li>
+          <li className="current">
+            <span className="step-number">02</span>
+            <div>
+              <h2>Set up each project</h2>
+              <p>Open a project in the assistant and run this command. It connects the project to these docs.</p>
+              <pre className="command">/ohara:init</pre>
+              <div className="setup-actions">
+                <a className="button" href={`${base}/`}>
+                  Open the docs
+                </a>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </main>
+    </div>
   );
 }

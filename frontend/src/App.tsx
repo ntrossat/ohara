@@ -4,7 +4,7 @@ import { get, type Status } from "./api";
 import Consent from "./Consent";
 import Docs from "./Docs";
 import Gate, { Unreachable } from "./Gate";
-import Setup from "./Setup";
+import Setup, { Connected } from "./Setup";
 
 export default function App() {
   const [status, setStatus] = useState<Status | null>(null);
@@ -19,7 +19,7 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/setup" element={status.configured ? <Navigate to="/" replace /> : <Setup url={status.url} installUrl={status.install_url} installed={status.installed} locked={status.locked} />} />
+      <Route path="/setup" element={status.configured ? (location.search === "?connected" ? <Connected /> : <Navigate to="/" replace />) : <Setup url={status.url} installUrl={status.install_url} installed={status.installed} locked={status.locked} />} />
       <Route path="/oauth/consent" element={status.configured ? <Consent repo={status.repo} /> : <Navigate to="/setup" replace />} />
       <Route
         path="*"
