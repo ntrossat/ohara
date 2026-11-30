@@ -39,7 +39,7 @@ docker compose pull
 docker compose up -d
 ```
 
-`compose.yml` runs the `latest` image. To pin a version, replace `latest` with a tag, such as `0.5`.
+`compose.yml` runs the `latest` image. To pin a version, replace `latest` with a release tag: see [Images](#images).
 
 The data volume is kept: settings, sessions, MCP sign-ins, and docs survive the update. On each start, Ohara downloads the docs again and checks every code repository's sync.
 

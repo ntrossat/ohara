@@ -62,7 +62,7 @@ Access is enforced before any tool runs: for a private docs repository, only cal
 
 ## Limits and intervals
 
-Each one is a constant in the backend.
+Each one is in the backend, most as a constant.
 
 | Rule | Where |
 |---|---|

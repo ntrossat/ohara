@@ -40,7 +40,7 @@ primary_region = "lax"
 
 | Setting | Why |
 |---|---|
-| `image` | The published image. To pin a release instead of following the latest one, replace `latest` with a version such as `0.5` |
+| `image` | The published image. To pin a release instead of following the latest one, replace `latest` with a release tag: see [Images](operate.md#images) |
 | `OHARA_URL` | The address people use. Set the final one before you create the GitHub App |
 | `[mounts]` | Ohara keeps its database and docs snapshot in `/data`, so it must be a volume |
 | `internal_port` | Ohara listens on port `8000` |

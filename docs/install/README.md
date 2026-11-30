@@ -12,7 +12,7 @@ Ohara runs as one Docker container. Setup takes about five minutes and happens i
 - Docker with Docker Compose.
 - A GitHub account or organization on github.com that owns the docs repository, and permission to create a GitHub App there. GitHub Enterprise Server is not supported.
 - A docs repository on GitHub. It can be empty: Ohara shows how to start.
-- For a team: an `https://` address that GitHub can reach. To try Ohara on your computer, `http://localhost:8000` is enough, with the limits in [Local runs](#local-runs).
+- For a team: an `https://` address that GitHub can reach, for webhooks, sign-in for coding assistants and chat apps, and secure cookies. To try Ohara on your computer, `http://localhost:8000` is enough, with the limits in [Local runs](#local-runs).
 
 Ohara is light: a small server and a SQLite database. It holds each repository download in memory while it reads it, so give it memory for the largest repository it reads, plus a margin.
 
@@ -129,7 +129,7 @@ An app created without a webhook keeps working at a public address, with updates
 3. Set the new `OHARA_URL` in `.env`.
 4. Start Ohara, `docker compose up -d`, and follow the setup, which creates a new app.
 
-Adding the webhook URL and the events to the old app in GitHub's settings rarely works. Ohara checks each delivery against the webhook secret it saved when it created the app: if GitHub gave the app none, Ohara answers `401`.
+Adding the webhook URL and the events to the old app in GitHub's settings doesn't work. Ohara checks each delivery against the webhook secret it saved when it created the app: an app created without a webhook has none, so Ohara answers `401`.
 
 ## Next steps
 

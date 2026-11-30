@@ -1,6 +1,6 @@
 # Runs the published Ohara image. Start it with `docker compose up -d`, then open OHARA_URL.
 # OHARA_URL defaults to http://localhost:8000. For a public address, set it in a .env file next to this one.
-# Update with `docker compose pull && docker compose up -d`. To pin a version, replace `latest`, such as `0.5`.
+# Update with `docker compose pull && docker compose up -d`. To pin a version, replace `latest` with a release tag.
 services:
   ohara:
     image: ghcr.io/ntrossat/ohara:latest
