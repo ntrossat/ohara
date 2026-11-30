@@ -92,7 +92,8 @@ async def safe_sync_app(full_name: str, ref: str | None = None) -> None:
 
 async def refresh() -> None:
     """Catch the repository changes whose webhook never arrived, as on an address GitHub can't reach: the docs
-    repository's visibility and default branch, and code repositories made private while the docs are public."""
+    repository's visibility and default branch, and code repositories made private while the docs are public.
+    Without a webhook at all, also the new commits."""
     settings = store.load()
     token = await github.installation_token(settings["app"], settings["installation_id"])
     repo = github.repo_summary(await github.get_repo(token, settings["repo"]["full_name"]))
@@ -100,11 +101,39 @@ async def refresh() -> None:
         await safe_sync()
         await safe_sync_repositories()
         return
+    repos = await github.installation_repos(token) if polls(settings) or not repo["private"] else []
     if not repo["private"]:
-        for code in await github.installation_repos(token):
+        for code in repos:
             record = appdocs.state(code["full_name"])
             if code["private"] and record and not record.get("skipped"):
                 await safe_sync_app(code["full_name"])
+    if polls(settings):
+        await poll(settings, token, repos)
+
+
+def polls(settings: dict) -> bool:
+    """An app created without a webhook, as on a local run, gets no events: Ohara asks GitHub for new commits."""
+    return not settings["app"].get("webhook_secret")
+
+
+async def poll(settings: dict, token: str, repos: list[dict]) -> None:
+    """What the push webhook does, from each default branch's latest commit: a new one on the docs repository
+    rebuilds the site, and a new one on a code repository syncs its docs and flags the pages that cover its
+    changes. The first commit seen of a repository is only remembered: the start already synced it."""
+    repo = settings["repo"]
+    for found in [repo, *appdocs.connected(repos, repo["full_name"])]:
+        key = found["full_name"].lower()
+        before, after = db.get("head", key), await github.head(token, found["full_name"], found["default_branch"])
+        if not after or after == before:
+            continue
+        db.put("head", key, after)
+        if not before:
+            continue
+        if found["full_name"] == repo["full_name"]:
+            await safe_sync()
+        else:
+            push = {"repository": {"full_name": found["full_name"]}, "before": before, "after": after}
+            await safe_check_code(push | {"installation": {"id": settings["installation_id"]}})
 
 
 async def refresh_loop() -> None:
@@ -301,7 +330,7 @@ async def setup_installed(
     repos = await installed_repos(settings["app"], installation_id)
     if len(repos) == 1:
         await choose_repository(repos[0], background)
-        return RedirectResponse(f"{config.base_path()}/", 303)
+        return RedirectResponse(f"{config.base_path()}/setup?connected", 303)
     return RedirectResponse(f"{config.base_path()}/setup", 303)
 
 

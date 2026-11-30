@@ -75,4 +75,4 @@ covers: [acme/api:src/billing/*]
 
 When a push to the default branch of `acme/api` changes a matching file, Ohara flags the page with the date, the changed files, and a compare link. Coding assistants see the flag through `stale_pages` and propose an update. The flag stays until the page changes, or for a year. Patterns follow the rules in [Docs repository](docs-repository.md#freshness).
 
-Flags need the webhook: without one, as on a local run, pushes flag nothing. A push that changes more than 300 files may flag only part of them.
+When the app was created without a webhook, as on a local run, Ohara asks GitHub for new commits every 5 minutes, and flags pages from what changed since the last one it saw. A push that changes more than 300 files may flag only part of them.

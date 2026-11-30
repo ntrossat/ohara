@@ -34,7 +34,7 @@ Ohara is one FastAPI process that serves the React website, a JSON API, and an M
 | `main.tsx` | Loads the fonts and styles, and mounts the app under the path from `<meta name="ohara-base">` |
 | `App.tsx` | Reads `/api/status` and picks the screen |
 | `api.ts` | API types, the base path, and `get` and `post`, which reload the page on 401 or 403 so the sign-in screen shows |
-| `Setup.tsx` | The setup page |
+| `Setup.tsx` | The setup page, and the page it ends on, which connects a coding assistant |
 | `Gate.tsx` | Sign-in and "no access" screens, and `Unreachable` when the server doesn't answer |
 | `Consent.tsx` | Approving an MCP client |
 | `Docs.tsx` | The docs reader: menu with a search by title and text (`/`, ⌘K, or Ctrl K) and the count of changes to review, breadcrumbs, page, previous and next links, edit link, and sign out |
@@ -78,6 +78,8 @@ The same runs on each start and on `repository` events, which also refresh the r
 
 Every 5 minutes, Ohara also reads the docs repository's visibility and default branch, in case a webhook never arrived. On a change, it syncs the docs and every code repository. With public docs, it also removes the folders of code repositories that became private.
 
+When the app has no webhook secret, as on a local run, the same check reads the latest commit of each default branch and remembers it. A new commit on the docs repository runs the docs update, and one on a code repository is handled like its push, from the last commit seen to the new one. The first commit seen of a repository is only remembered.
+
 ## Authentication
 
 ### Setup
@@ -87,7 +89,7 @@ When `OHARA_SETUP_TOKEN` is set, every setup route answers `403` until the admin
 1. Ohara posts a manifest to GitHub with the app's callback URLs, webhook, events, and permissions. The admin confirms on GitHub.
 2. GitHub redirects to `/api/setup/callback`. Ohara checks the `state` it sent, which works once and for 10 minutes, and exchanges the code for the app's credentials (ID, slug, client ID and secret, webhook secret, private key).
 3. The admin installs the app. GitHub redirects to `/api/setup/installed`, and Ohara saves the installation.
-4. The admin picks the docs repository, or Ohara picks it when the installation has only one. Ohara downloads the docs before it answers, and syncs the code repositories after, so a proxy timeout can't cut setup short. Then the setup routes lock.
+4. The admin picks the docs repository, or Ohara picks it when the installation has only one. Ohara downloads the docs before it answers, and syncs the code repositories after, so a proxy timeout can't cut setup short. Then the setup routes lock, and the admin lands on `/setup?connected`, which shows how to connect a coding assistant.
 
 ### Website sign-in
 
