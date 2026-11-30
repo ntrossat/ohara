@@ -126,12 +126,27 @@ export default function Setup({ url, installUrl, installed, locked }: Props) {
   );
 }
 
+const REPOSITORY_CHECK = 5000; // milliseconds between checks for the repository being created
+
 function RepositoryChoice({ installUrl }: { installUrl: string }) {
   const [repos, setRepos] = useState<Repository[] | null>(null);
   const [filter, setFilter] = useState("");
   const [chosen, setChosen] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [waiting, setWaiting] = useState(false); // for the repository being created on GitHub, in another tab
+
+  // Once the repository exists, the app has it: go on as GitHub's return would.
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setInterval(() => {
+      get<Repository[]>("/api/setup/repositories").then(
+        (found) => found.length && location.assign(`${base}/api/setup/installed`),
+        () => {},
+      );
+    }, REPOSITORY_CHECK);
+    return () => clearInterval(timer);
+  }, [waiting]);
 
   useEffect(() => {
     get<Repository[]>("/api/setup/repositories").then(
@@ -157,6 +172,31 @@ function RepositoryChoice({ installUrl }: { installUrl: string }) {
   }
 
   if (!repos) return error ? <p className="error">{error}</p> : null;
+  // The app is installed on an account, with no repository: nothing to choose until the docs repository exists and
+  // the app has it.
+  if (!repos.length)
+    return (
+      <>
+        <p>
+          The app has no repository yet. Create your docs repository on GitHub: Ohara goes on when the app has it. It
+          can be empty.
+        </p>
+        <div className="setup-actions">
+          {waiting ? (
+            <button className="button" disabled aria-busy="true">
+              <GitHubIcon /> Waiting for the repository…
+            </button>
+          ) : (
+            <a className="button" href="https://github.com/new" target="_blank" rel="noreferrer" onClick={() => setWaiting(true)}>
+              <GitHubIcon /> Create a repository
+            </a>
+          )}
+          <a className="button secondary" href={`${base}/api/setup/installed`}>
+            Check again
+          </a>
+        </div>
+      </>
+    );
   const query = filter.trim().toLowerCase();
   const shown = repos.filter((repo) => repo.full_name.toLowerCase().includes(query));
 
