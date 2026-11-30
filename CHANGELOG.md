@@ -2,7 +2,7 @@
 
 What changed in each version of Ohara. The [releases](https://github.com/ntrossat/ohara/releases) hold the full list of pull requests.
 
-## Unreleased
+## 1.0.0 (November 30, 2026)
 
 - The website shows a page's owner and last verified date.
 - The setup page says what to do when the GitHub App has no repository, and waits for one.
