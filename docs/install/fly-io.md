@@ -40,7 +40,7 @@ primary_region = "lax"
 
 | Setting | Why |
 |---|---|
-| `image` | The published image. To pin a release instead of following the latest one, replace `latest` with a version such as `0.1` |
+| `image` | The published image. To pin a release instead of following the latest one, replace `latest` with a version such as `0.5` |
 | `OHARA_URL` | The address people use. Set the final one before you create the GitHub App |
 | `[mounts]` | Ohara keeps its database and docs snapshot in `/data`, so it must be a volume |
 | `internal_port` | Ohara listens on port `8000` |
@@ -57,7 +57,7 @@ fly volumes create ohara_data --region lax --size 1
 
 Use the app name and region from `fly.toml`, and the volume name from `[mounts]`. A volume in another region, or with another name, stays unused.
 
-The volume holds Ohara's database, which contains GitHub App credentials and user tokens: treat it as a secret and back it up as described in [Operate](operate.md#data).
+The volume holds Ohara's database, which contains GitHub App credentials and user tokens: treat it as a secret and back it up as described in [Operate](operate.md#back-up-and-restore).
 
 ## Deploy Ohara
 

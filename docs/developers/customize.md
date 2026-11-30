@@ -60,26 +60,33 @@ async def owners(ctx: Context) -> list[dict]:
 
 Access is enforced before any tool runs: for a private docs repository, only callers who can read it reach the tools. For a public one, add a tool that acts as the caller to `SIGNED_IN_TOOLS`, so an anonymous call gets `401` and the client signs in.
 
-## Sync and freshness rules
+## Limits and intervals
+
+Each one is a constant in the backend.
 
 | Rule | Where |
 |---|---|
-| Stale after 180 days | `STALE_AFTER_DAYS` in `freshness.py` |
-| Stale flags kept per page | `MAX_CHANGES` in `freshness.py` |
-| Synced file types, size, and count | `TYPES`, `MAX_SIZE`, `MAX_FILES` in `appdocs.py` |
-| Synced folder | `REPOSITORIES` in `docs.py` |
+| **Docs repository** | |
 | Folder index file names | `INDEX_NAMES` in `docs.py` |
 | Ignore file name | `IGNORE_FILE` in `docs.py` |
-| How long stale flags from code changes last | `DRIFT_TTL` in `freshness.py` |
-| Session length without use | `TTL` in `sessions.py` |
-| MCP token, refresh token, and sign-in lifetimes | `ACCESS_TTL`, `REFRESH_TTL`, `PENDING_TTL` in `oauth.py` |
-| Registered MCP clients kept | `MAX_CLIENTS` in `oauth.py` |
-| `.ohara.yml` format and layout | `appconfig.py` |
 | Search results | `SEARCH_LIMIT` in `mcp_server.py` for agents, and in `main.py` for the website |
+| **Freshness** | |
+| Stale after 180 days | `STALE_AFTER_DAYS` in `freshness.py` |
+| Stale flags kept per page | `MAX_CHANGES` in `freshness.py` |
+| How long stale flags from code changes last | `DRIFT_TTL` in `freshness.py` |
+| **Code repositories** | |
+| Synced folder | `REPOSITORIES` in `docs.py` |
+| Synced file types, size, and count | `TYPES`, `MAX_SIZE`, `MAX_FILES` in `appdocs.py` |
+| `.ohara.yml` format and layout | `appconfig.py` |
+| **Changes** | |
 | Pages of a change shown with their text | `MAX_PAGES` in `changes.py` |
 | How long the list of changes is kept | `LIST_TTL` in `changes.py` |
 | Length kept of an agent's name | `AGENT_LENGTH` in `changes.py` |
+| **Sign-in and access** | |
+| Session length without use | `TTL` in `sessions.py` |
 | Access check interval | `CHECK_INTERVAL` in `sessions.py` |
+| MCP token, refresh token, and sign-in lifetimes | `ACCESS_TTL`, `REFRESH_TTL`, `PENDING_TTL` in `oauth.py` |
+| Registered MCP clients kept | `MAX_CLIENTS` in `oauth.py` |
 | Visibility check interval, for missed webhooks, and how often an app without a webhook asks for new commits | `REFRESH_INTERVAL` in `main.py` |
 
 ## Deployment

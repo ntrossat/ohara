@@ -12,7 +12,7 @@ Ohara runs as one Docker container. Setup takes about five minutes and happens i
 - Docker with Docker Compose.
 - A GitHub account or organization on github.com that owns the docs repository, and permission to create a GitHub App there. GitHub Enterprise Server is not supported.
 - A docs repository on GitHub. It can be empty: Ohara shows how to start.
-- For webhooks, sign-in for coding assistants and chat apps, and secure cookies: an `https://` address that GitHub can reach. A local run works without it, with the limits listed below.
+- For a team: an `https://` address that GitHub can reach. To try Ohara on your computer, `http://localhost:8000` is enough, with the limits in [Local runs](#local-runs).
 
 Ohara is light: a small server and a SQLite database. It holds each repository download in memory while it reads it, so give it memory for the largest repository it reads, plus a margin.
 
@@ -63,8 +63,15 @@ Docker Compose reads `OHARA_URL` from `.env` and passes only that variable to th
 
 1. **Create the GitHub App.** Enter the organization that owns the docs repository, or leave the field empty for a personal account, then click **Create GitHub App**. GitHub shows the app's name, `Ohara // ` followed by the host, and its permissions. You can rename it, then confirm.
 2. **Install the app.** GitHub asks where to install it. Pick the docs repository and the code repositories that Ohara should follow. You can add more later.
-3. **Choose the docs repository.** Back in Ohara, pick the repository that holds the docs and click **Use this repository**. With a single repository, Ohara skips this step. If GitHub doesn't send you back, click **Check again**. When the app has no repository, Ohara says so, with the link to create the docs repository on GitHub. After **Create a repository**, Ohara checks every 5 seconds and goes on by itself once the app has the repository.
+3. **Choose the docs repository.** Back in Ohara, pick the repository that holds the docs and click **Use this repository**. When the app has a single repository, Ohara picks it and skips this step.
 4. **Connect your coding assistant.** Ohara downloads the repository, then shows the command that adds it to Claude Code and the `/ohara:init` command to run in each project. **Open the docs** opens the website. The code repositories' docs follow in the background.
+
+If step 3 doesn't go as planned:
+
+| What happens | What to do |
+|---|---|
+| GitHub doesn't send you back to Ohara | Open `OHARA_URL` and click **Check again** |
+| The app has no repository | Click **Create a repository** and create the docs repository on GitHub. Ohara checks every 5 seconds and goes on by itself once the app has it |
 
 The app asks for these permissions:
 
@@ -74,7 +81,7 @@ The app asks for these permissions:
 | Contents: write | Download the docs and code repositories' docs, and open proposal branches |
 | Pull requests: write | Open docs pull requests |
 
-It subscribes to `push` and `repository` events, when `OHARA_URL` looks public. The app is private: only the account that created it can install it.
+The app subscribes to `push` and `repository` events, unless `OHARA_URL` is a local address (see [Local runs](#local-runs)). The app is private: only the account that created it can install it.
 
 GitHub App names are unique across GitHub. The name is cut to 34 characters, so with a long host, rename the app on GitHub's confirmation page.
 
@@ -103,9 +110,26 @@ With `OHARA_URL=http://localhost:8000`, Ohara works for trying it out, with thes
 | Sign-in for coding assistants | Works on `localhost` |
 | App name | Gets a random suffix, such as `Ohara // localhost#be8c07`, since GitHub App names are unique |
 
-Ohara creates the app without a webhook when `OHARA_URL` is `localhost`, an IP address that isn't public, a host without a dot, or a host ending in `.local`, `.localhost`, or `.internal`. Any other host gets a webhook, even if GitHub can't reach it: an intranet host gets the deliveries refused, and Ohara only updates on restart, since it asks GitHub for new commits only when the app has no webhook.
+### Which addresses count as local
 
-An app created without a webhook has no events, and keeps working at a public address by asking GitHub every 5 minutes. To get updates within seconds there, start over: delete the old app on GitHub, run `docker compose down -v`, set the new `OHARA_URL`, and run `docker compose up -d`. Setup then creates a new app. You can instead add the webhook URL (`OHARA_URL/api/github/webhook`) and the `push` and `repository` events in the app's settings, but Ohara checks each delivery against the webhook secret it saved when it created the app. If GitHub gave the app no secret, Ohara rejects the deliveries with `401`, and starting over is the only way.
+Ohara creates the app without a webhook when the host of `OHARA_URL` is:
+
+- `localhost`, or an IP address that isn't public;
+- a name without a dot;
+- a name ending in `.local`, `.localhost`, or `.internal`.
+
+Any other host gets a webhook, even if GitHub can't reach it. An intranet host with another name is a trap: GitHub's deliveries fail, and Ohara only updates on restart, since it asks GitHub for new commits only when the app has no webhook.
+
+### Move a local instance to a public address
+
+An app created without a webhook keeps working at a public address, with updates every 5 minutes. To get them within seconds, start over:
+
+1. Delete the old app on GitHub.
+2. Remove the data: `docker compose down -v`.
+3. Set the new `OHARA_URL` in `.env`.
+4. Start Ohara, `docker compose up -d`, and follow the setup, which creates a new app.
+
+Adding the webhook URL and the events to the old app in GitHub's settings rarely works. Ohara checks each delivery against the webhook secret it saved when it created the app: if GitHub gave the app none, Ohara answers `401`.
 
 ## Next steps
 

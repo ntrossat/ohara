@@ -67,17 +67,20 @@ From Claude Code, once connected to Ohara's MCP server:
 
 ## Quick start
 
-```sh
-curl -fsSLO https://raw.githubusercontent.com/ntrossat/ohara/main/compose.yml && docker compose up -d
-```
+1. Start Ohara:
 
-Open `http://localhost:8000`. For a public address, set `OHARA_URL` in a `.env` file next to `compose.yml`. The setup page creates a GitHub App: install it on your docs repository and your code repositories. Setup ends with the command that connects your coding assistant. Run it, then `/ohara:init` in each project:
+   ```sh
+   curl -fsSLO https://raw.githubusercontent.com/ntrossat/ohara/main/compose.yml && docker compose up -d
+   ```
 
-```sh
-claude mcp add --transport http ohara <OHARA_URL>/mcp
-```
+2. Open `http://localhost:8000`. The setup page creates a GitHub App: install it on your docs repository and your code repositories.
+3. Connect your coding assistant with the command setup ends on, then run `/ohara:init` in each project:
 
-Cursor and any other MCP client connect to the same address: see [Coding assistants](docs/use/coding-assistants.md).
+   ```sh
+   claude mcp add --transport http ohara <OHARA_URL>/mcp
+   ```
+
+For a public address, set `OHARA_URL` in a `.env` file next to `compose.yml` before you start. Cursor and any other MCP client connect to the same address: see [Coding assistants](docs/use/coding-assistants.md).
 
 The full documentation is at [documentation.oharadocs.app](https://documentation.oharadocs.app): install, configure, use, and how it works inside.
 

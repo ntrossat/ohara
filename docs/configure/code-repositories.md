@@ -50,14 +50,24 @@ Ohara then shows those docs under `repositories/<repository name>/` on the websi
 | `docs: [...]` | The listed folders and files. `.` is ignored: list folders and files by name |
 | `docs:` with no value, or `docs: []` | Nothing |
 
+### Where the docs appear
+
 - The contents of a listed folder go to the root of `repositories/<repository name>/`: `docs/billing.md` becomes `repositories/api/billing.md`.
 - A listed file goes to the root by its name: `README.md` becomes `repositories/api/README.md`, the folder's page.
-- Markdown files and images (`png`, `jpg`, `jpeg`, `gif`, `svg`, `webp`) up to 1 MB each are synced, up to 500 per repository. Other files, such as videos and PDFs, larger files, files past the 500th, hidden files, and symbolic links are skipped without a warning.
+- When two entries land on the same path, the first one in the list wins.
 - Each synced page gets a `source` field, such as `source: "acme/api:docs/billing.md"`. The website's edit link goes to that file, and coding assistants edit it in the code repository.
 - `repositories/` belongs to Ohara: files under `repositories/` in the docs repository are ignored.
-- Paths are normalized, so `./docs/` is `docs`. When two entries land on the same path, the first one in the list wins. Absolute paths and paths that leave the repository root are ignored.
-- If `.ohara.yml` isn't valid YAML, isn't a mapping, or has a `docs` value that isn't a list, Ohara keeps the last synced copy and logs the error.
-- Ohara downloads the whole repository at the commit to read its docs.
+
+### What is synced
+
+- **Synced:** Markdown files and images (`png`, `jpg`, `jpeg`, `gif`, `svg`, `webp`), up to 1 MB each and 500 files per repository.
+- **Skipped, without a warning:** other files, such as videos and PDFs, larger files, files past the 500th, hidden files, and symbolic links.
+
+Paths are normalized, so `./docs/` is `docs`. Absolute paths and paths that leave the repository root are ignored.
+
+If `.ohara.yml` isn't valid YAML, isn't a mapping, or has a `docs` value that isn't a list, Ohara keeps the last synced copy and logs the error.
+
+To read a repository's docs, Ohara downloads the whole repository at the commit.
 
 ### Private code
 

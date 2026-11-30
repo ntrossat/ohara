@@ -29,7 +29,22 @@ Ohara supports one loop: guidelines guide the code, and the code keeps the docs 
 
 ## Review changes on the website
 
-**Changes**, in the website's menu, lists the open pull requests of the docs repository, with a count of those waiting. A page that an open pull request changes says so at its top, with a link to the change. Open one to read each page as it will be: removed text is struck, added text is highlighted, the unchanged sections are folded, and the description says why. A page's path, above its text, opens the page as it reads today. A change proposed through a coding assistant names it, as in "Proposed by ada with Claude Code". **See the code** opens the code pull request of the same branch, when the change comes from a code branch (never a private code repository's on public docs). **Approve change** merges the pull request as you, so it needs write access to the docs repository, and GitHub's rules on the repository still apply: when a rule blocks the merge, Ohara says which. A draft can't be approved: mark it ready for review on GitHub first. **View on GitHub** opens the pull request, to comment or to see other files.
+**Changes**, in the website's menu, lists the open pull requests of the docs repository, with a count of those waiting. A page that an open pull request changes says so at its top, with a link to the change.
+
+Open a change to read each page as it will be:
+
+- Removed text is struck, added text is highlighted, and the unchanged sections are folded.
+- The description says why.
+- A page's path, above its text, opens the page as it reads today.
+- A change proposed through a coding assistant names it, as in "Proposed by ada with Claude Code".
+
+| Button | What it does |
+|---|---|
+| **See the code** | Opens the code pull request of the same branch, when the change comes from a code branch. Never shown for a private code repository on public docs |
+| **Approve change** | Merges the pull request as you |
+| **View on GitHub** | Opens the pull request, to comment or to see other files |
+
+Approving needs write access to the docs repository, and GitHub's rules on the repository still apply: when a rule blocks the merge, Ohara says which. A draft can't be approved: mark it ready for review on GitHub first.
 
 ## Keep the docs fresh
 

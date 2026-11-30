@@ -39,15 +39,9 @@ docker compose pull
 docker compose up -d
 ```
 
-`compose.yml` runs the `latest` image. To pin a version, replace `latest` with a tag, such as `0.1`.
+`compose.yml` runs the `latest` image. To pin a version, replace `latest` with a tag, such as `0.5`.
 
 The data volume is kept: settings, sessions, MCP sign-ins, and docs survive the update. On each start, Ohara downloads the docs again and checks every code repository's sync.
-
-Instances created before some features need a change in the GitHub App's settings:
-
-| Feature | Change |
-|---|---|
-| Proposals | Grant **Contents** and **Pull requests** write permissions, then accept them on the installation |
 
 ## Images
 

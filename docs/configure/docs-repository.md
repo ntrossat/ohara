@@ -10,17 +10,21 @@ The docs repository holds plain Markdown files, with no required config file. Th
 
 | Rule | Example |
 |---|---|
-| The folder tree is the menu | `guidelines/api.md` shows as "Api" under "Guidelines" |
+| The folder tree is the menu | `guidelines/api.md` shows under "Guidelines" |
 | Pages are files ending in `.md`, in lowercase | `api.md`, not `api.MD` |
-| Pages and folders are sorted by title. To choose the order, give pages a front matter `order`. See below | "Backend" comes before "Frontend" |
-| A page's title is its front matter `title`, then its first `# ` heading, then its file name. Start the page with its heading: a `# ` line in a code block counts too | `# API guidelines` titles the page "API guidelines" |
-| A folder's `index.md` or `README.md` is the folder's page, and its title names the folder. With both, `index.md` wins. The names are case-sensitive: `readme.md` is an ordinary page | `design/README.md` with `# Design` |
-| A folder without an index page is named after the folder | `architecture/` shows as "Architecture" |
-| The root `index.md` or `README.md` is the home page. With both, `index.md` wins | `README.md` at the root |
-| Files and folders starting with `.` are hidden, and never served | `.github/` |
-| Folders with no Markdown files are hidden | `assets/` with only images |
-| Folders and pages listed in an optional `.oharaignore` at the root are left out of the menu, search, MCP listings, and stale pages. Their files still load where pages embed them, and their pages still open from a direct link. See below | `resources/` |
+| A page's title is its first `# ` heading | `# API guidelines` titles the page "API guidelines" |
+| A folder's `README.md` or `index.md` is the folder's page, and its title names the folder | `design/README.md` with `# Design` |
+| The root `README.md` or `index.md` is the home page | `README.md` at the root |
+| Pages and folders are sorted by title, unless they have an [`order`](#order-the-menu) | "Backend" comes before "Frontend" |
+| Files and folders starting with `.` are never served | `.github/` |
+| Folders with no Markdown files are left out of the menu | `assets/` with only images |
+| Folders and pages listed in [`.oharaignore`](#hide-folders-and-pages) are hidden | `resources/` |
 | `repositories/` is reserved for docs synced from code repositories | `repositories/api/` |
+
+The details:
+
+- **Titles.** A front matter `title` wins over the first heading. Without either, the title is the file name. Start the page with its heading: a `# ` line in a code block counts too.
+- **Folder pages.** With both `index.md` and `README.md`, `index.md` wins. The names are case-sensitive: `readme.md` is an ordinary page. A folder without either is named after the folder, so `architecture/` shows as "Architecture".
 
 A suggested layout:
 
@@ -51,7 +55,9 @@ The order applies among the pages and folders of the same folder. Decimals work,
 
 ## Hide folders and pages
 
-`.oharaignore` lists one pattern per line. Lines starting with `#` are comments.
+An optional `.oharaignore` at the root of the repository lists what to hide, one pattern per line. Lines starting with `#` are comments.
+
+Hidden folders and pages are left out of the menu, search, MCP listings, and stale pages. Their files still load where pages embed them, and their pages still open from a direct link.
 
 | Pattern | Hides |
 |---|---|
@@ -63,9 +69,19 @@ Patterns use shell wildcards: `*` matches any characters, including `/`, and `?`
 
 ## Links and images
 
-Link between pages with relative paths to the Markdown files, such as `[style guide](../design/style-guide.md)`. To link to a folder's page, link to its `README.md` or `index.md`: a link to the folder itself doesn't open. Images and other files work the same way: `![Logo](logo.svg)`. A video (`mp4`, `webm`, or `mov`) uses the image syntax too, `![Demo](demo.mp4)`, and plays once, muted, without controls.
+Pages are Markdown with GitHub's extensions, such as tables and task lists.
 
-Pages are Markdown with GitHub's extensions, such as tables and task lists. Headings get anchors, so `api.md#errors` links to a section. Code blocks are highlighted when they name their language, such as ` ```python `. A ` ```mermaid ` block is drawn as a [Mermaid](https://mermaid.js.org) diagram, as on GitHub. HTML in a page is not rendered.
+| To | Write |
+|---|---|
+| Link to a page | A relative path to its Markdown file: `[style guide](../design/style-guide.md)` |
+| Link to a folder's page | The path to its `README.md` or `index.md`. A link to the folder itself doesn't open |
+| Link to a section | The heading's anchor: `api.md#errors` |
+| Show an image | `![Logo](logo.svg)` |
+| Show a video (`mp4`, `webm`, or `mov`) | The image syntax: `![Demo](demo.mp4)`. It plays once, muted, without controls |
+| Highlight code | Name the language of the code block, such as ` ```python ` |
+| Draw a diagram | A ` ```mermaid ` block, drawn as a [Mermaid](https://mermaid.js.org) diagram, as on GitHub |
+
+HTML in a page is not rendered.
 
 ## Freshness
 
