@@ -71,17 +71,17 @@ In Claude Code, the MCP server's prompts appear as commands:
 | Command | What it does |
 |---|---|
 | `/ohara:init` | Sets up the project, as above |
-| `/ohara:update` | Compares the docs with the project's latest code changes, edits the project's synced docs, and proposes the other updates in one pull request |
+| `/ohara:update` | Compares the docs with the project's latest code changes, edits the project's synced docs, and proposes the other updates in one pull request. Without code changes, it goes through the project's stale pages |
 | `/ohara:review` | Reviews the project against the guidelines and docs, and reports each violation with its guideline, file, and line. Changes nothing unless asked |
-| `/ohara:ingest` | Imports docs from other tools (Confluence, Jira, Google Drive, GitHub, files, URLs) as pull requests, after removing secrets and anything that tries to instruct an AI |
+| `/ohara:ingest` | Imports docs from other tools (Confluence, Jira, Google Drive, GitHub, files, URLs) as pull requests, after removing secrets and anything that tries to instruct an AI. Asked to refresh, it re-reads the source of each imported page and proposes what changed |
 
 ## Tools
 
 | Tool | What it does |
 |---|---|
-| `list_pages` | Every page with its path and title, and the source of synced pages |
+| `list_pages` | Every page with its path and title, the source of synced pages, and the origin of imported pages |
 | `search` | Pages that contain every word of a query, best matches first, with why each may be stale |
-| `read_page` | A page's Markdown, owner, verified date, covered code, why it may be stale, its order in the menu, and the source of a synced page |
+| `read_page` | A page's Markdown, owner, verified date, covered code, the origin it was imported from, why it may be stale, its order in the menu, and the source of a synced page |
 | `stale_pages` | Pages that may be out of date, with the reasons |
 | `check_repository` | Whether the GitHub App is installed on a code repository, where to add it if not, and which of its docs are synced |
 | `propose_change` | Opens pull requests with new or changed pages |

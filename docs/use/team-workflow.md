@@ -33,9 +33,11 @@ Ohara supports one loop: guidelines guide the code, and the code keeps the docs 
 
 ## Keep the docs fresh
 
-- Run `/ohara:update` after a change that touched behavior the docs describe.
+- Run `/ohara:update` after a change that touched behavior the docs describe. With no code change to document, it goes through the project's stale pages, so it can run on a schedule in each project.
 - Ask an assistant to go through `stale_pages` from time to time. A stale page that still matches the code only needs to be proposed unchanged: merging it verifies it. A synced page under `repositories/` is verified by changing its `verified` date in the code repository.
 
 ## Bring existing docs in
 
 Run `/ohara:ingest` and name the sources. The assistant maps what already exists, plans the structure, waits for approval, then proposes one pull request per folder or topic, each with its sources and what it removed for security.
+
+Each imported page keeps the link of its source in its `origin` front matter. Run `/ohara:ingest` again and ask it to refresh: the assistant re-reads each source and proposes what changed, without waiting for a plan to be approved. It needs the tools that read those sources, and it can run on a schedule.

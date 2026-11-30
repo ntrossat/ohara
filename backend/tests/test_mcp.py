@@ -39,6 +39,19 @@ def test_lists_pages_with_their_folders(mcp, configure, data_dir):
     assert {"path": "team/onboarding", "title": "Team / Onboarding"} in pages
 
 
+def test_imported_page_names_its_origin(mcp, configure, data_dir):
+    configure(private=False)
+    (data_dir / "docs" / "leave.md").write_text("---\norigin: https://drive.example.com/leave\n---\n# Leave")
+    (data_dir / "docs" / "pay.md").write_text("---\norigin: [https://wiki.example.com/pay, https://wiki.example.com/bonus]\n---\n# Pay")
+    pages = result(call(mcp, "list_pages"))["structuredContent"]["result"]
+    assert {"path": "leave", "title": "Leave", "origin": ["https://drive.example.com/leave"]} in pages
+    assert result(call(mcp, "read_page", path="pay"))["structuredContent"]["origin"] == [
+        "https://wiki.example.com/pay",
+        "https://wiki.example.com/bonus",
+    ]
+    assert result(call(mcp, "read_page", path="guide"))["structuredContent"]["origin"] == []
+
+
 def test_search_matches_every_word(mcp, configure, data_dir):
     configure(private=False)
     (data_dir / "docs" / "deploy.md").write_text("# Deploy\n\nShip with blue green releases.")

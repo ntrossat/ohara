@@ -4,6 +4,7 @@ Front matter, all optional:
     owner: ada                         # who keeps the page up to date
     verified: 2026-03-01               # set on every change proposed through Ohara, so merging it verifies the page
     covers: [acme/api:src/billing/*]   # code the page describes, as repository:pattern
+    origin: https://...                # where an imported page came from, one link or a list
 
 A page is stale when it was verified more than STALE_AFTER_DAYS ago, or when a push to the default
 branch of a covered repository changed matching files. A code change flag lasts until the page itself changes.
@@ -50,8 +51,15 @@ def covers(meta: dict) -> list[tuple[str, str]]:
     return pairs
 
 
+def origin(meta: dict) -> list[str]:
+    """The links an imported page came from, from the `origin` front matter: an agent re-reads them to refresh it."""
+    values = meta.get("origin") or []
+    return [str(value) for value in (values if isinstance(values, list) else [values]) if value]
+
+
 def status(root: Path, page: dict) -> dict:
-    """Freshness of a page from docs.read_page: owner, verified date, covered code, and why it is stale (empty when fresh)."""
+    """Freshness of a page from docs.read_page: owner, verified date, covered code, origin, and why it is stale
+    (empty when fresh)."""
     meta = page["meta"]
     verified = _date(meta.get("verified")) if meta.get("verified") else None
     reasons = []
@@ -67,6 +75,7 @@ def status(root: Path, page: dict) -> dict:
         "owner": str(owner) if owner else None,
         "verified": verified.isoformat() if verified else None,
         "covers": [f"{repo}:{pattern}" for repo, pattern in covers(meta)],
+        "origin": origin(meta),
         "stale": reasons,
     }
 
