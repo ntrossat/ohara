@@ -1,6 +1,6 @@
 ---
 covers: [ntrossat/ohara:backend/ohara/*, ntrossat/ohara:frontend/src/*]
-verified: 2026-10-09
+verified: 2026-11-30
 ---
 
 # Architecture
