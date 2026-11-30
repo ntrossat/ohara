@@ -55,7 +55,9 @@ def test_page_not_verified_for_long_is_stale(mcp, configure, data_dir):
 def test_the_website_says_why_a_page_is_stale(client, configure, data_dir):
     configure(private=False)
     write_billing(data_dir)
-    assert client.get("/api/page", params={"path": "billing"}).json()["stale"] == []
+    page = client.get("/api/page", params={"path": "billing"}).json()
+    assert page["stale"] == []
+    assert (page["owner"], page["verified"]) == ("ada", datetime.date.today().isoformat())  # shown at the foot of the page
     old = (datetime.date.today() - datetime.timedelta(days=freshness.STALE_AFTER_DAYS + 1)).isoformat()
     write_billing(data_dir, old)
     assert client.get("/api/page", params={"path": "billing"}).json()["stale"] == [f"Not verified since {old}"]
