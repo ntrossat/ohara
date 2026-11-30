@@ -14,7 +14,7 @@ and served to your team and to your agents.
 [![CI](https://github.com/ntrossat/ohara/actions/workflows/ci.yml/badge.svg)](https://github.com/ntrossat/ohara/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/ntrossat/ohara)](LICENSE)
 
-**[Live demo](https://documentation.oharadocs.app) · [Documentation](https://documentation.oharadocs.app) · [Quick start](#quick-start) · [Hosted](#hosted)**
+**[Documentation and live demo](https://documentation.oharadocs.app) · [Quick start](#quick-start) · [Hosted](#hosted)**
 
 <img src="docs/banner.png" alt="A doc page updated after its code changed: the outdated sentence is struck, the fix is highlighted, and one button approves it" width="830">
 
@@ -87,7 +87,7 @@ Ohara is free to self-host, any day. Hosted, we run it for you, with nothing to 
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [roadmap](docs/roadmap.md), and report security issues as described in [SECURITY.md](SECURITY.md).
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md), and the [roadmap](docs/roadmap.md), and report security issues as described in [SECURITY.md](SECURITY.md). The [changelog](CHANGELOG.md) lists what changed in each version.
 
 If Ohara is useful to you, star the repository: it helps other teams find it.
 

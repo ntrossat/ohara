@@ -17,14 +17,14 @@ Fly.io runs Ohara as one Machine with a persistent volume. The guide uses the pu
 Choose a globally unique Fly app name and a region close to your readers. In a new, empty folder, create `fly.toml` with them:
 
 ```toml
-app = "ohara-docs"
+app = "acme-docs"
 primary_region = "lax"
 
 [build]
   image = "ghcr.io/ntrossat/ohara:latest"
 
 [env]
-  OHARA_URL = "https://ohara-docs.fly.dev"
+  OHARA_URL = "https://acme-docs.fly.dev"
 
 [mounts]
   source = "ohara_data"
@@ -51,7 +51,7 @@ Keep this folder: every later command runs from it.
 ## Create the app and its volume
 
 ```bash
-fly apps create ohara-docs
+fly apps create acme-docs
 fly volumes create ohara_data --region lax --size 1
 ```
 

@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Documentation
-    url: https://github.com/ntrossat/ohara/tree/main/docs
+    url: https://documentation.oharadocs.app
     about: Install, configure, and use Ohara.
   - name: Report a security issue
     url: https://github.com/ntrossat/ohara/security/advisories/new
