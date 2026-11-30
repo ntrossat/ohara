@@ -63,7 +63,7 @@ Docker Compose reads `OHARA_URL` from `.env` and passes only that variable to th
 
 1. **Create the GitHub App.** Enter the organization that owns the docs repository, or leave the field empty for a personal account, then click **Create GitHub App**. GitHub shows the app's name, `Ohara // ` followed by the host, and its permissions. You can rename it, then confirm.
 2. **Install the app.** GitHub asks where to install it. Pick the docs repository and the code repositories that Ohara should follow. You can add more later.
-3. **Choose the docs repository.** Back in Ohara, pick the repository that holds the docs and click **Use this repository**. With a single repository, Ohara skips this step. If GitHub doesn't send you back, click **Check again**.
+3. **Choose the docs repository.** Back in Ohara, pick the repository that holds the docs and click **Use this repository**. With a single repository, Ohara skips this step. If GitHub doesn't send you back, click **Check again**. When the app has no repository, Ohara says so, with the link to create the docs repository on GitHub. After **Create a repository**, Ohara checks every 5 seconds and goes on by itself once the app has the repository.
 4. **Connect your coding assistant.** Ohara downloads the repository, then shows the command that adds it to Claude Code and the `/ohara:init` command to run in each project. **Open the docs** opens the website. The code repositories' docs follow in the background.
 
 The app asks for these permissions:
