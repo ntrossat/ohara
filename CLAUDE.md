@@ -13,7 +13,7 @@ Ohara (one source of truth for a company's documentation) has a first version of
 - Frontend dev server: `cd frontend && npm run dev` (proxies `/api` to port 8000)
 - Frontend build and type check: `cd frontend && npm run build`
 - Full app: `make dev` (`docker compose -f compose.dev.yml up --build --watch`, rebuilds on code changes, reads `OHARA_URL` from `.env`)
-- CI and CD: `.github/workflows/ci.yml` runs the tests on pull requests, `main`, and `v*` tags; `cd.yml` publishes the image to `ghcr.io/<owner>/ohara` once CI passes on `main` (tags `main`, `sha-<commit>`) or on a `v*` tag (the version and `latest`, plus a GitHub release with generated notes), then runs the repository variable `DEPLOY_COMMAND`, if set, with `$IMAGE` and the `DEPLOY_TOKEN` secret. Hosting details live only in those settings.
+- CI and CD: `.github/workflows/ci.yml` runs the tests on pull requests, `main`, and `v*` tags; `cd.yml` publishes the image, for amd64 and arm64, to `ghcr.io/<owner>/ohara` once CI passes on `main` (tags `main`, `sha-<commit>`) or on a `v*` tag (the version and `latest`, plus a GitHub release with generated notes), then runs the repository variable `DEPLOY_COMMAND`, if set, with `$IMAGE` and the `DEPLOY_TOKEN` secret. Hosting details live only in those settings.
 - Fresh install: `make init` (removes the container, image, and data volume, then runs `make dev`; delete the old GitHub App by hand)
 
 ## Layout
